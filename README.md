@@ -39,7 +39,7 @@ Isometric views of the 38 L box (`429.8 × 220.0 × 401.9 mm`) placed in the Hyu
 
 ![Tucson luggage compartment fit — tailgate left isometric](3d/renders/views/boot-fit-iso-tailgate-left.png)
 
-Additional boot-fit views: [from tailgate](3d/renders/views/boot-fit-from-tailgate.png), [side profile](3d/renders/views/boot-fit-side.png), [top plan](3d/renders/views/boot-fit-top.png), [overview render](3d/renders/Tucson-in-boot-38L.png).
+Additional boot-fit views: [from tailgate](3d/renders/views/boot-fit-from-tailgate.png), [side profile](3d/renders/views/boot-fit-side.png), [top plan](3d/renders/views/boot-fit-top.png), [overview render](3d/renders/views/boot-fit-iso-tailgate-left.png).
 
 ---
 
