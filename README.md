@@ -31,6 +31,18 @@ This fit study excludes external airflow space, cable bends and pass-throughs, f
 
 ---
 
+## Luggage Compartment Fit (Hyundai Tucson NX4)
+
+Isometric views of the 38 L box (`429.8 × 220.0 × 401.9 mm`) placed in the Hyundai Tucson NX4 luggage compartment (against the rear seat backrest, clearing the left wheel arch and parcel shelf):
+
+![Tucson luggage compartment fit — tailgate right isometric](3d/renders/views/boot-fit-iso-tailgate-right.png)
+
+![Tucson luggage compartment fit — tailgate left isometric](3d/renders/views/boot-fit-iso-tailgate-left.png)
+
+Additional boot-fit views: [from tailgate](3d/renders/views/boot-fit-from-tailgate.png), [side profile](3d/renders/views/boot-fit-side.png), [top plan](3d/renders/views/boot-fit-top.png), [overview render](3d/renders/Tucson-in-boot-38L.png).
+
+---
+
 ## Electrical Schematics
 
 Complete 3-folio QElectroTech schematic:
