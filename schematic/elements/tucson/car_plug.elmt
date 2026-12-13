@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definition version="0.100.0" type="element" link_type="simple" width="100" height="80" hotspot_x="10" hotspot_y="10">
+    <uuid uuid="{be7a1674-4a6e-480e-b573-d997d6bfc1af}" />
+    <names>
+        <name lang="en">Vehicle 12V socket plug</name>
+        <name lang="fr">Fiche allume-cigare 12V</name>
+    </names>
+    <informations />
+    <description>
+        <rect uuid="{331cafc1-828a-4c1e-adaa-7c13362c42c7}" x="0" y="0" width="80" height="50" antialias="true" style="line-style:normal;line-weight:hight;filling:none;color:black" />
+        <line uuid="{0c00dd1c-18f3-44a9-bf35-7bd3563a1cb8}" x1="20" y1="50" x2="20" y2="60" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{39c46a17-5bd5-4661-a454-c80b5f443f71}" x="17.8" y="46" text="+" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{f9e742f9-5d64-41b9-b1b7-4d010ddba08b}" x1="60" y1="50" x2="60" y2="60" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{015946ee-1580-4e59-9b50-9f5e6305faf1}" x="57.8" y="46" text="-" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{f2cef95a-3ebc-4487-88b8-64bb077390d8}" x="16.599999999999998" y="25" text="12 V plug" rotation="0" font="Sans Serif,7,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{fca66f3d-392f-436b-b9e2-7c4eb184e84b}" x="17.714285714285715" y="38" text="car socket" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <terminal x="20" y="60" orientation="s" type="Generic" uuid="{612e0aa5-6df5-426d-b4a4-582dc86e06d8}" name="+" />
+        <terminal x="60" y="60" orientation="s" type="Generic" uuid="{a3c00851-d4c1-4ef5-9014-0550484da035}" name="-" />
+    </description>
+</definition>

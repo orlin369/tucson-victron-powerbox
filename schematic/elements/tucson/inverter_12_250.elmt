@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definition version="0.100.0" type="element" link_type="simple" width="230" height="160" hotspot_x="10" hotspot_y="20">
+    <uuid uuid="{3fb2a5bd-0037-4c73-82c8-b9ab2830eada}" />
+    <names>
+        <name lang="en">Inverter 12/250 VE.Direct 230V</name>
+        <name lang="fr">Onduleur 12/250</name>
+    </names>
+    <informations />
+    <description>
+        <rect uuid="{cf7264b5-0dfb-4b5f-bc99-4af6244ed34f}" x="0" y="0" width="200" height="120" antialias="true" style="line-style:normal;line-weight:hight;filling:none;color:black" />
+        <line uuid="{4562426e-7174-436d-a268-7b71ce37cf90}" x1="40" y1="0" x2="40" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{d29050c2-8b4b-4c68-9693-88ff4dce5052}" x="33.4" y="11" text="DC+" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{a11f3a81-8eb2-455b-a525-6ad598f966d2}" x1="40" y1="120" x2="40" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{e045b191-70e0-4f9c-83f5-5da5c4294de0}" x="33.4" y="116" text="DC-" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{fec10711-0b3d-439e-a55d-ad2e8c55e2a3}" x1="80" y1="120" x2="80" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{ab353955-1c2c-4c06-afef-b4924e7a89d0}" x="66.8" y="116" text="PE lug" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{1d132446-b78b-4ab8-8a3a-59710c0b8f85}" x1="130" y1="120" x2="130" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{be570543-d883-42e9-81a9-95ca97485b0c}" x="119" y="116" text="Rem H" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{6b5b08bc-6f11-484a-a2a3-6dcb6d28cfa0}" x1="170" y1="120" x2="170" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{4376c359-aa7a-4d97-8772-9bef69301ecd}" x="159" y="116" text="Rem L" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{a2b172e9-8104-4f6d-9a13-80464af41b62}" x1="200" y1="30" x2="210" y2="30" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{476bab59-9a2e-4196-84db-85ce3b12729b}" x="191.6" y="33" text="L" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{f262f546-1d27-44ec-b1e6-b9cfdca1717c}" x1="200" y1="50" x2="210" y2="50" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{76efc1de-da8d-42bf-8136-1aa7a20e9220}" x="191.6" y="53" text="N" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{5ee7e72b-1867-441e-9c1b-2e4b2974dfef}" x1="200" y1="70" x2="210" y2="70" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{7bd4317c-d7a4-453d-b223-b6c2e4a9fc0b}" x="187.2" y="73" text="PE" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{76c3d05f-a6ed-46e9-a1f9-2f53fd70a376}" x="40.57142857142857" y="52" text="Inverter 12/250 230V" rotation="0" font="Sans Serif,8,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{2ada5ca9-17be-4c3d-8878-de10b2276444}" x="57.65714285714286" y="65" text="PIN121251210 (HW15)" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{4eb230ff-8863-41b6-8ebf-c2d6a527e649}" x="57.65714285714286" y="78" text="int. DC fuse 2x30 A" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{a88bf23e-ceff-46bf-9c85-82423fbecead}" x="53.199999999999996" y="91" text="VE.Direct / Bluetooth" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <terminal x="40" y="-10" orientation="n" type="Generic" uuid="{a617be4e-8cb7-4835-a6eb-e423954095cb}" name="DC+" />
+        <terminal x="40" y="130" orientation="s" type="Generic" uuid="{9c02fee2-7a8d-430f-8afc-0bfc02a9fb7b}" name="DC-" />
+        <terminal x="80" y="130" orientation="s" type="Generic" uuid="{7092dbd0-c598-40dc-be46-62158e872f04}" name="PE lug" />
+        <terminal x="130" y="130" orientation="s" type="Generic" uuid="{4f442247-b2a7-459c-a242-f07566fc8d51}" name="Rem H" />
+        <terminal x="170" y="130" orientation="s" type="Generic" uuid="{a29e5230-aef1-4a17-bb11-1feb4dc78c31}" name="Rem L" />
+        <terminal x="210" y="30" orientation="e" type="Generic" uuid="{8dbbd605-cdf8-4b34-8fb8-2bf275a97f29}" name="L" />
+        <terminal x="210" y="50" orientation="e" type="Generic" uuid="{2606af4a-fd93-469c-a006-ed12258b7682}" name="N" />
+        <terminal x="210" y="70" orientation="e" type="Generic" uuid="{7920ba20-28df-49d5-95b0-9435c1255754}" name="PE" />
+    </description>
+</definition>

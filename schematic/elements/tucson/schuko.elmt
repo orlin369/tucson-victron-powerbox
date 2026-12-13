@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definition version="0.100.0" type="element" link_type="simple" width="110" height="100" hotspot_x="20" hotspot_y="10">
+    <uuid uuid="{ba48a7eb-7a8d-4ca5-af94-19df75e10f7f}" />
+    <names>
+        <name lang="en">Schuko outlet 230V (integrated)</name>
+        <name lang="fr">Prise Schuko</name>
+    </names>
+    <informations />
+    <description>
+        <rect uuid="{af4c22df-09fd-4f4f-99f2-79fb8368b04d}" x="0" y="0" width="80" height="80" antialias="true" style="line-style:normal;line-weight:hight;filling:none;color:black" />
+        <line uuid="{8a363843-3d6a-44db-9a7e-20456687d999}" x1="0" y1="30" x2="-10" y2="30" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{440700b3-8c58-4509-a537-f07f85063211}" x="4" y="33" text="L" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{c220af1c-8d7b-4cc1-b52b-29b9d058fbd7}" x1="0" y1="50" x2="-10" y2="50" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{e9048fee-aba0-457f-9ff2-6da45dc6240f}" x="4" y="53" text="N" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{de6c00a5-b6e8-4525-9a0a-4f33d67b740a}" x1="0" y1="70" x2="-10" y2="70" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{5d7dae0c-0816-46f4-8b74-737f99ef785d}" x="4" y="73" text="PE" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{0bcc40f1-0224-4309-bc23-931f1c2ef60e}" x="22.17142857142857" y="36" text="Schuko" rotation="0" font="Sans Serif,8,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{c40c1730-c8a2-43a0-ab21-ac06dbb73dd6}" x="13.257142857142856" y="49" text="230 V~ 50 Hz" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{321c704a-e79a-40e4-99f5-7ec7942ded1d}" x="15.485714285714284" y="62" text="in inverter" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <terminal x="-10" y="30" orientation="w" type="Generic" uuid="{6007c575-4d6b-4e1e-b39a-a6115fa35f3e}" name="L" />
+        <terminal x="-10" y="50" orientation="w" type="Generic" uuid="{259c9e4d-1fbf-4c1d-9979-d43e147e3e69}" name="N" />
+        <terminal x="-10" y="70" orientation="w" type="Generic" uuid="{c53180a1-05f3-4eeb-9e90-9a499d504882}" name="PE" />
+    </description>
+</definition>

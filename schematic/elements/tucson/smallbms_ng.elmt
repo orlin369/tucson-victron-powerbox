@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definition version="0.100.0" type="element" link_type="simple" width="290" height="160" hotspot_x="20" hotspot_y="20">
+    <uuid uuid="{a64d9700-631d-4ae6-9dfd-08b4edf7e6b5}" />
+    <names>
+        <name lang="en">smallBMS NG</name>
+        <name lang="fr">smallBMS NG</name>
+    </names>
+    <informations />
+    <description>
+        <rect uuid="{a95ed20c-5bab-4e1e-9d75-7271a4e70ea1}" x="0" y="0" width="260" height="120" antialias="true" style="line-style:normal;line-weight:hight;filling:none;color:black" />
+        <line uuid="{633cdc9b-1d8c-43c1-8d26-c9f2402667b9}" x1="40" y1="0" x2="40" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{7aa44cfa-dc1c-4798-8552-2bb8b2f76d53}" x="31.2" y="11" text="Bat+" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{56daea03-ac17-439a-95f0-32f9222f255f}" x1="40" y1="120" x2="40" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{dbd26ae2-e773-46e1-a992-b6cb5ef4326e}" x="33.4" y="116" text="GND" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{e79973e9-1b59-4c35-ab48-42459b64778d}" x1="85" y1="120" x2="85" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{4141d04a-b295-4dfd-90b4-37840eefac32}" x="76.2" y="116" text="Load" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{2487ccb0-b450-4821-a9ce-6ada54b03811}" x1="130" y1="120" x2="130" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{5f47e9ac-ba8d-4e16-94d2-1a9d6229637b}" x="116.8" y="116" text="Charge" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{61599eee-2284-47ce-8c78-a9927c82fed8}" x1="175" y1="120" x2="175" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{409ccd29-c30c-41bd-935c-dd40a6b2941d}" x="164" y="116" text="Alarm" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{8e217867-f837-463f-bf90-36e7aab8c3e1}" x1="210" y1="120" x2="210" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{2a414005-f726-4f92-891e-8d4ef3eab619}" x="205.6" y="116" text="RL" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{a40b4a1c-4475-4360-8fa9-d2f0308ab946}" x1="240" y1="120" x2="240" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{e66c043b-5690-47e0-a261-45e28202435a}" x="235.6" y="116" text="RH" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{98b4e26b-7d0a-4c6b-b39c-ae439a2d1943}" x1="0" y1="40" x2="-10" y2="40" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{a1166dbe-665f-4ba2-a425-fea1b700eee9}" x="4" y="43" text="BMS 1" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{b747a6c9-3eed-4e90-b734-bf4a3678d4fe}" x1="0" y1="70" x2="-10" y2="70" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{8cf972e4-6709-439c-8944-9e268e5dfb92}" x="4" y="73" text="BMS 2" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{9610b70d-073f-4da4-917c-b1b3e2216a43}" x="97.31428571428572" y="56" text="smallBMS NG" rotation="0" font="Sans Serif,8,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{8020777e-0036-43b3-8039-c908a4fe02bf}" x="103.25714285714285" y="69" text="BMS400100300" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{7977804e-27ab-4c9e-9e78-bba8339373e5}" x="105.48571428571428" y="82" text="Vbat 8-70 V" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <terminal x="40" y="-10" orientation="n" type="Generic" uuid="{142c3cde-0b7f-452a-8ab8-a8ee6980961f}" name="Bat+" />
+        <terminal x="40" y="130" orientation="s" type="Generic" uuid="{44b668ae-ea3a-43ed-9a2c-69cdc7516a0e}" name="GND" />
+        <terminal x="85" y="130" orientation="s" type="Generic" uuid="{ff4adb12-f242-4b3d-9d76-3a00ec23f667}" name="Load" />
+        <terminal x="130" y="130" orientation="s" type="Generic" uuid="{a3166b7c-575c-472a-92ea-243d6dc5f48c}" name="Charge" />
+        <terminal x="175" y="130" orientation="s" type="Generic" uuid="{17556cd0-3d9c-4e3e-8503-4098fdf1f9f7}" name="Alarm" />
+        <terminal x="210" y="130" orientation="s" type="Generic" uuid="{2652c67c-1365-4c23-96ca-cc9527f70d22}" name="RL" />
+        <terminal x="240" y="130" orientation="s" type="Generic" uuid="{15ce8c41-2340-4c6a-b621-9c76781e71ef}" name="RH" />
+        <terminal x="-10" y="40" orientation="w" type="Generic" uuid="{7269e560-8439-48ac-815a-1aac031d964f}" name="BMS 1" />
+        <terminal x="-10" y="70" orientation="w" type="Generic" uuid="{f8e35163-98db-45b8-a98d-88e8a5fe2634}" name="BMS 2" />
+    </description>
+</definition>

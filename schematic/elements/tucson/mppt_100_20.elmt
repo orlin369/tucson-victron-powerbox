@@ -1,0 +1,37 @@
+<?xml version='1.0' encoding='utf-8'?>
+<definition version="0.100.0" type="element" link_type="simple" width="220" height="160" hotspot_x="10" hotspot_y="20">
+    <uuid uuid="{d2152030-1cd6-4c95-931f-5d1e997185a3}" />
+    <names>
+        <name lang="en">SmartSolar MPPT 100/20</name>
+        <name lang="fr">SmartSolar MPPT 100/20</name>
+    </names>
+    <informations />
+    <description>
+        <rect uuid="{ebdafdac-f485-48c5-885c-e38d64800f18}" x="0" y="0" width="200" height="120" antialias="true" style="line-style:normal;line-weight:hight;filling:none;color:black" />
+        <line uuid="{b106a9c0-8916-4f41-8ffb-4927cd2740d5}" x1="40" y1="0" x2="40" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{d25ad25b-48ad-48ee-af1d-8edcae844f60}" x="31.2" y="11" text="BAT+" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{0cc65a8a-e404-4a8b-a0cd-97ff6bb80a4a}" x1="130" y1="0" x2="130" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{8b86b4ec-91ff-421a-abfd-cbb013da9a37}" x="123.4" y="11" text="PV+" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{b2cd290c-f97f-4ce1-8c27-b89443269f4c}" x1="170" y1="0" x2="170" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{916dc6cc-e014-440e-820c-179aa2b9f78b}" x="163.4" y="11" text="PV-" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{ada7b31c-0dd3-402b-ab82-aebb1e6aa0f4}" x1="40" y1="120" x2="40" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{29a258cc-b3b0-4635-a3f8-40545a69e843}" x="31.2" y="116" text="BAT-" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{c0c75c79-97a5-460d-bba6-296ab60ef250}" x1="100" y1="120" x2="100" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{39e0611f-45a3-4ab7-86e5-1c31859ceb46}" x="86.8" y="116" text="VE.Dir" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{6f1c9220-e41b-40e8-a481-960f996668c1}" x1="140" y1="120" x2="140" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{f9b9b519-5b5b-4e9a-9b2e-563a2e5ed783}" x="129" y="116" text="LOAD+" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{ee640d13-4642-400c-a99d-cf43d714f69e}" x1="175" y1="120" x2="175" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{cb5ab8ec-baf6-443e-af07-ee0ab646f4aa}" x="164" y="116" text="LOAD-" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{773d498e-aed6-4e2f-81b9-ea8e9ce9ca43}" x="34.62857142857143" y="52" text="SmartSolar MPPT 100/20" rotation="0" font="Sans Serif,8,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{5ba0320c-ff88-4cf4-8a01-28af53174e82}" x="71.02857142857142" y="65" text="SCC110020160R" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{d4b31294-4e13-4d64-9670-86e7f83b919d}" x="39.82857142857143" y="78" text="Voc max 100 V, Isc max 20 A" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{d1fdfd12-5225-4a12-ad9c-042e81374cd8}" x="71.02857142857142" y="91" text="Ibat max 20 A" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <terminal x="40" y="-10" orientation="n" type="Generic" uuid="{e1f4a075-539e-4c10-8557-89f163dc5688}" name="BAT+" />
+        <terminal x="130" y="-10" orientation="n" type="Generic" uuid="{9015bbe6-0f78-4549-bd85-78c2db8289cc}" name="PV+" />
+        <terminal x="170" y="-10" orientation="n" type="Generic" uuid="{4d8a0c6b-77c1-4e09-8e4e-63190d2a6833}" name="PV-" />
+        <terminal x="40" y="130" orientation="s" type="Generic" uuid="{5bb2ebce-02ba-4ecd-9c9f-e7f2a77f3767}" name="BAT-" />
+        <terminal x="100" y="130" orientation="s" type="Generic" uuid="{34f46e1b-2037-4278-980f-d46c8342cec7}" name="VE.Dir" />
+        <terminal x="140" y="130" orientation="s" type="Generic" uuid="{7183883a-c46f-49dd-a531-6a40fd7df73c}" name="LOAD+" />
+        <terminal x="175" y="130" orientation="s" type="Generic" uuid="{99bf4a8a-b7ef-4394-83c1-35e352b23ac3}" name="LOAD-" />
+    </description>
+</definition>
