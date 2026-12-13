@@ -1,29 +1,27 @@
 <?xml version='1.0' encoding='utf-8'?>
 <definition version="0.100.0" type="element" link_type="simple" width="1360" height="50" hotspot_x="10" hotspot_y="20">
-    <uuid uuid="{1eb43bd0-6d12-4221-9301-1fe777822994}" />
+    <uuid uuid="{8dd37f98-5395-4dde-8a77-05f0c67f4004}" />
     <names>
         <name lang="en">Negative busbar</name>
         <name lang="fr">Barre -</name>
     </names>
     <informations />
     <description>
-        <rect uuid="{dcb5c5ab-2e55-4447-aaa9-7b78fa8940f1}" x="0" y="-3" width="1340" height="6" antialias="true" style="line-style:normal;line-weight:normal;filling:black;color:black" />
-        <text uuid="{740168e1-fb21-4948-aa56-753e2936a58e}" x="4" y="16" text="W2  - busbar  (system negative / single bonding point)" rotation="0" font="Sans Serif,7,-1,5,50,0,0,0,0,0" color="#000000" />
-        <line uuid="{be599d90-ae4c-4750-8863-ed5a2626f840}" x1="20" y1="-3" x2="20" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <line uuid="{2c68f734-9390-452b-b59f-6dc5e9552eb6}" x1="340" y1="-3" x2="340" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <line uuid="{87b49f40-88b2-40a2-907c-6fc0362a283f}" x1="380" y1="-3" x2="380" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <line uuid="{d7f37d3f-725f-4273-be8f-0db9fea6604a}" x1="720" y1="-3" x2="720" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <line uuid="{9bb52276-dbc1-4dfe-a27c-e7b5a1d1b104}" x1="960" y1="-3" x2="960" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <line uuid="{3b794dfc-3050-46cd-8cfd-4e57d695ef1c}" x1="1210" y1="-3" x2="1210" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <line uuid="{85121690-c0e6-4e91-a6f8-409eb748b250}" x1="1280" y1="-3" x2="1280" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <line uuid="{6da18d76-e71a-4cb6-8322-f77520605c36}" x1="1320" y1="3" x2="1320" y2="10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <terminal x="20" y="-10" orientation="n" type="Generic" uuid="{557e6c46-d860-44ed-9d17-0baf53531b8d}" />
-        <terminal x="340" y="-10" orientation="n" type="Generic" uuid="{359542df-05a1-4694-bb3e-4c058f351f42}" />
-        <terminal x="380" y="-10" orientation="n" type="Generic" uuid="{508cd974-bdc2-45ca-b1fb-9e1d4230bfd3}" />
-        <terminal x="720" y="-10" orientation="n" type="Generic" uuid="{d94c450e-8ca0-4dd0-9729-a0daa5dfe05e}" />
-        <terminal x="960" y="-10" orientation="n" type="Generic" uuid="{6e73105c-b364-421b-8573-d9745ee145cb}" />
-        <terminal x="1210" y="-10" orientation="n" type="Generic" uuid="{416bda67-b72d-44a8-982a-595457cc9dfc}" />
-        <terminal x="1280" y="-10" orientation="n" type="Generic" uuid="{2f439d37-0569-4282-bcb6-668108f88df3}" />
-        <terminal x="1320" y="10" orientation="s" type="Generic" uuid="{006f8b2a-fe7b-4f80-ae16-911ef7c15d70}" />
+        <rect uuid="{a381373d-4b92-40c0-9c96-12def6e925d5}" x="0" y="-3" width="1340" height="6" antialias="true" style="line-style:normal;line-weight:normal;filling:black;color:black" />
+        <text uuid="{1d57eafb-2ece-4446-8cb8-5c9d0227ce0d}" x="4" y="16" text="W2  - bar  (system negative)  VEMARK ZZ-250V63, 6-pole tunnel bar, 63 A" rotation="0" font="Sans Serif,7,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{670eeb0d-cd32-4e61-af2a-6e4d3f738e41}" x1="20" y1="-3" x2="20" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <line uuid="{241a27a8-2d09-4eda-88c1-0317bfcdac74}" x1="340" y1="-3" x2="340" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <line uuid="{b763de2c-3370-4668-93dc-d46e91e654ef}" x1="420" y1="-3" x2="420" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <line uuid="{4145b598-b71d-457b-aacc-b88e16da191d}" x1="720" y1="-3" x2="720" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <line uuid="{0adf1b2a-9a6b-4895-aaaf-2f07e751a154}" x1="960" y1="-3" x2="960" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <line uuid="{776fb51d-3354-47d3-b209-16cd5eaf4e13}" x1="1210" y1="-3" x2="1210" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <line uuid="{4ce2e391-b66a-4de6-b883-8e157da99ce1}" x1="1280" y1="-3" x2="1280" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <terminal x="20" y="-10" orientation="n" type="Generic" uuid="{757964e1-c9f4-4770-beda-f198ee6d4d8e}" />
+        <terminal x="340" y="-10" orientation="n" type="Generic" uuid="{66f914a6-f7ac-4012-b8c8-af05d374a3d1}" />
+        <terminal x="420" y="-10" orientation="n" type="Generic" uuid="{35fc03f2-a962-4916-b1ec-1447d2959204}" />
+        <terminal x="720" y="-10" orientation="n" type="Generic" uuid="{be6eee83-92a6-497f-a05c-608a02e9644f}" />
+        <terminal x="960" y="-10" orientation="n" type="Generic" uuid="{5ff3fca3-f90e-4c40-997e-f191a18bacdd}" />
+        <terminal x="1210" y="-10" orientation="n" type="Generic" uuid="{c5d73c33-3532-4c5e-b97c-eb9c3342335c}" />
+        <terminal x="1280" y="-10" orientation="n" type="Generic" uuid="{26381c02-0a33-428d-8d0c-5ba84755cc11}" />
     </description>
 </definition>

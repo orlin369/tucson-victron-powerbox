@@ -1,23 +1,23 @@
 <?xml version='1.0' encoding='utf-8'?>
 <definition version="0.100.0" type="element" link_type="simple" width="1240" height="40" hotspot_x="10" hotspot_y="20">
-    <uuid uuid="{ab84af84-627a-45d8-b79d-572b92684646}" />
+    <uuid uuid="{f341f5b5-5bfd-4389-ae75-3a92282117a2}" />
     <names>
         <name lang="en">Positive busbar</name>
         <name lang="fr">Barre +</name>
     </names>
     <informations />
     <description>
-        <rect uuid="{234f81e5-fb64-42b3-b5a6-0ad139eff158}" x="0" y="-3" width="1220" height="6" antialias="true" style="line-style:normal;line-weight:normal;filling:black;color:black" />
-        <text uuid="{623d56c0-0b55-403b-9c05-7094cd2c8588}" x="4" y="-8" text="W1  + comb busbar (copper, 1P, 18 mm pitch) on top terminals of F1 F3 F2 F4 F5 - fed by F1" rotation="0" font="Sans Serif,7,-1,5,50,0,0,0,0,0" color="#000000" />
-        <line uuid="{41a23e4f-9f95-489c-8b43-ba944d97822e}" x1="20" y1="3" x2="20" y2="10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <line uuid="{e7246fa8-fb4f-415b-a855-1759ce16e94b}" x1="260" y1="3" x2="260" y2="10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <line uuid="{c9212378-5ac2-4426-9c66-38cf30141a6b}" x1="640" y1="3" x2="640" y2="10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <line uuid="{dac2ebfd-b910-4e01-8c7d-510cf4ca61b7}" x1="880" y1="3" x2="880" y2="10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <line uuid="{fe5a05b7-0f77-44ab-b987-340e96f69dd0}" x1="1200" y1="3" x2="1200" y2="10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <terminal x="20" y="10" orientation="s" type="Generic" uuid="{de69bd50-22f7-402c-b576-9314d5c87e56}" />
-        <terminal x="260" y="10" orientation="s" type="Generic" uuid="{07dd52a0-8570-4e63-9a70-a826102a096e}" />
-        <terminal x="640" y="10" orientation="s" type="Generic" uuid="{8d93b363-9911-4bd2-8055-11aa05f52ff1}" />
-        <terminal x="880" y="10" orientation="s" type="Generic" uuid="{6c866927-bced-48cd-b956-a65dc0852867}" />
-        <terminal x="1200" y="10" orientation="s" type="Generic" uuid="{fb775489-9592-479a-9639-0eb6ad65ef62}" />
+        <rect uuid="{8715a22d-8878-429d-b141-00a1389fd64b}" x="0" y="-3" width="1220" height="6" antialias="true" style="line-style:normal;line-weight:normal;filling:black;color:black" />
+        <text uuid="{c800743a-a770-415c-86ad-f669e54992dd}" x="4" y="-8" text="W1  + comb busbar (copper, 1P, 18 mm pitch) on top terminals of F1 F3 F2 F4 F5 - fed by F1" rotation="0" font="Sans Serif,7,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{460901e1-e431-4554-b6b0-f30679ac14a9}" x1="20" y1="3" x2="20" y2="10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <line uuid="{61bb2041-63a3-408a-b262-ce0e654c8c73}" x1="260" y1="3" x2="260" y2="10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <line uuid="{a6967b16-b27e-4837-8448-3e95c3be0f2a}" x1="640" y1="3" x2="640" y2="10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <line uuid="{bc642ba3-eb35-465b-a9e1-874300a64cbb}" x1="880" y1="3" x2="880" y2="10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <line uuid="{cf269a6e-3a54-494a-8d68-8deebcf012ff}" x1="1200" y1="3" x2="1200" y2="10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <terminal x="20" y="10" orientation="s" type="Generic" uuid="{43d63a36-b93c-443a-b026-072251b17c69}" />
+        <terminal x="260" y="10" orientation="s" type="Generic" uuid="{f7c5b95f-694c-468a-801b-ee7851e651b4}" />
+        <terminal x="640" y="10" orientation="s" type="Generic" uuid="{dca8179e-977e-4fdd-ba95-5444af4c1dd4}" />
+        <terminal x="880" y="10" orientation="s" type="Generic" uuid="{530fb6e8-4515-4ecc-a7e9-26a1ac7f191b}" />
+        <terminal x="1200" y="10" orientation="s" type="Generic" uuid="{eea41efb-03c5-4a1b-8111-a6ae08a75136}" />
     </description>
 </definition>

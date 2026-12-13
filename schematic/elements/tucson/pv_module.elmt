@@ -1,21 +1,21 @@
 <?xml version='1.0' encoding='utf-8'?>
 <definition version="0.100.0" type="element" link_type="simple" width="120" height="80" hotspot_x="10" hotspot_y="10">
-    <uuid uuid="{6801e430-304e-43cb-8b93-539f7765c3f7}" />
+    <uuid uuid="{f33e5de2-b0c5-43f6-b251-b8f91ebe6901}" />
     <names>
         <name lang="en">PV module</name>
         <name lang="fr">Module photovoltaique</name>
     </names>
     <informations />
     <description>
-        <rect uuid="{9bb66970-8e24-47ef-828c-d90f96a93728}" x="0" y="0" width="100" height="50" antialias="true" style="line-style:normal;line-weight:hight;filling:none;color:black" />
-        <line uuid="{b8ab77ae-3b30-4b83-aeaa-e890ea37305f}" x1="20" y1="50" x2="20" y2="60" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <text uuid="{6cf7eec9-8556-43d1-8be8-f5ef6c96711d}" x="17.8" y="46" text="+" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
-        <line uuid="{1883b411-d67e-4419-ac03-576e3451fbc0}" x1="60" y1="50" x2="60" y2="60" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <text uuid="{5511ae53-a50b-40a1-9206-4e4b416a4045}" x="57.8" y="46" text="-" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
-        <text uuid="{2399683c-e5ef-4544-9231-27db84ada7e1}" x="26.599999999999998" y="25" text="PV module" rotation="0" font="Sans Serif,7,-1,5,50,0,0,0,0,0" color="#000000" />
-        <text uuid="{224c390a-e6f7-4888-b5e0-b9f15ec129f4}" x="25.485714285714284" y="38" text="Voc &lt; 100 V" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
-        <line uuid="{87fed8ab-817a-4e94-b2a3-6f2a0867633e}" x1="0" y1="0" x2="14" y2="14" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <terminal x="20" y="60" orientation="s" type="Generic" uuid="{c012fff2-ee31-4b41-a151-79a839d5b4ba}" name="+" />
-        <terminal x="60" y="60" orientation="s" type="Generic" uuid="{5befb888-62e1-4f6f-ad51-31003c5d539c}" name="-" />
+        <rect uuid="{90663831-40a8-4023-bbca-9f9ae5303801}" x="0" y="0" width="100" height="50" antialias="true" style="line-style:normal;line-weight:hight;filling:none;color:black" />
+        <line uuid="{2d70cc33-03cc-439b-9641-070c30e4069b}" x1="20" y1="50" x2="20" y2="60" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{9e634467-0c1e-4411-86b7-e2888a40b625}" x="17.8" y="46" text="+" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{7b20f922-375d-4db5-bc4a-9f24497e9dcd}" x1="60" y1="50" x2="60" y2="60" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{84f2b310-4194-4889-b525-665f896492ca}" x="57.8" y="46" text="-" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{7a7826cc-544a-47c8-9c5c-69fcdda486a9}" x="26.599999999999998" y="25" text="PV module" rotation="0" font="Sans Serif,7,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{1d407a4b-8cc5-49a3-900b-561896d5e2e8}" x="25.485714285714284" y="38" text="Voc &lt; 100 V" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{59ecc90e-a55b-4e4a-a225-9f9f7e265e05}" x1="0" y1="0" x2="14" y2="14" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <terminal x="20" y="60" orientation="s" type="Generic" uuid="{5de1c3ca-d0e5-4b15-ad8d-1d78008e11b1}" name="+" />
+        <terminal x="60" y="60" orientation="s" type="Generic" uuid="{527c54d8-d739-4eea-b6b0-65aee65d1a78}" name="-" />
     </description>
 </definition>

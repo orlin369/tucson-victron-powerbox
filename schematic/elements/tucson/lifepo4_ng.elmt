@@ -1,29 +1,29 @@
 <?xml version='1.0' encoding='utf-8'?>
 <definition version="0.100.0" type="element" link_type="simple" width="190" height="160" hotspot_x="10" hotspot_y="20">
-    <uuid uuid="{ee5e6f4b-be46-4bc2-8698-2ade1351e261}" />
+    <uuid uuid="{fbdb235d-9d0e-47f0-abd6-e0aac2620142}" />
     <names>
         <name lang="en">LiFePO4 battery 12,8V/100Ah NG</name>
         <name lang="fr">Batterie LiFePO4 12,8V/100Ah NG</name>
     </names>
     <informations />
     <description>
-        <rect uuid="{f0c15641-728b-41c2-b367-255be5e3aebd}" x="0" y="0" width="160" height="120" antialias="true" style="line-style:normal;line-weight:hight;filling:none;color:black" />
-        <line uuid="{541fa6f1-a513-407b-8e2d-dd1bec2ad11c}" x1="40" y1="0" x2="40" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <text uuid="{c3089745-3d84-432c-b683-38d949938df7}" x="37.8" y="11" text="+" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
-        <line uuid="{13f7907b-795b-46b8-9772-0a5e201aa76f}" x1="40" y1="120" x2="40" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <text uuid="{36cfdbd5-f6e2-45a2-979f-50bbe69eba9b}" x="37.8" y="116" text="-" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
-        <line uuid="{82e32b38-40f9-43a7-b02d-90d5f626e822}" x1="160" y1="40" x2="170" y2="40" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <text uuid="{125b7e60-1c71-485e-9a0f-d015b5fd35e0}" x="134" y="43" text="BMS 1" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
-        <line uuid="{6e87d130-485f-4925-975d-3ee573cac861}" x1="160" y1="70" x2="170" y2="70" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
-        <text uuid="{22336fa2-6ce5-48dd-aded-1284ded74e8b}" x="134" y="73" text="BMS 2" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
-        <text uuid="{484aea51-191a-42e4-ab04-089a87b414ad}" x="22.799999999999997" y="56" text="LiFePO4 12,8V/100Ah NG" rotation="0" font="Sans Serif,7,-1,5,50,0,0,0,0,0" color="#000000" />
-        <text uuid="{c1498f76-fd75-48b4-83c5-c6c123d56cd5}" x="53.25714285714285" y="69" text="BAT512110620" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
-        <text uuid="{eacb8984-e9a5-4fca-9a73-eb70d52ca1e9}" x="33.199999999999996" y="82" text="1280 Wh, M8 terminals" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
-        <line uuid="{dfafe443-87b1-4efc-9e0b-7bb6db594429}" x1="20" y1="20" x2="60" y2="20" antialias="true" style="line-style:normal;line-weight:hight;filling:none;color:black" />
-        <line uuid="{d1c8af55-b245-415c-84e6-037f34ddf314}" x1="28" y1="28" x2="52" y2="28" antialias="true" style="line-style:normal;line-weight:hight;filling:none;color:black" />
-        <terminal x="40" y="-10" orientation="n" type="Generic" uuid="{94ea86c9-da4e-48fe-a71b-efc7c1d9226f}" name="+" />
-        <terminal x="40" y="130" orientation="s" type="Generic" uuid="{99df45ec-534c-41ef-8cdb-1e90f0248fdb}" name="-" />
-        <terminal x="170" y="40" orientation="e" type="Generic" uuid="{52d7ef93-7f6a-4277-b3ee-5dcf5f6e73ea}" name="BMS 1" />
-        <terminal x="170" y="70" orientation="e" type="Generic" uuid="{ace3328b-2b99-4738-9218-2c73e7b4aeee}" name="BMS 2" />
+        <rect uuid="{e1be9f42-df1b-421f-93df-47d33a550eb6}" x="0" y="0" width="160" height="120" antialias="true" style="line-style:normal;line-weight:hight;filling:none;color:black" />
+        <line uuid="{746410dc-784e-41fd-b222-156fd4fc7dad}" x1="40" y1="0" x2="40" y2="-10" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{b91a9d5e-5871-4674-80ab-4924bdb5f5f8}" x="37.8" y="11" text="+" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{57a777a5-bcae-42b7-8e0b-965814b9553f}" x1="40" y1="120" x2="40" y2="130" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{4f71fbb2-038f-4d3c-9c6d-4add221496e2}" x="37.8" y="116" text="-" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{fd2d5dfb-c3fd-4755-ab09-fe02c36c0d05}" x1="160" y1="40" x2="170" y2="40" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{9f611100-98c3-47c9-8dfa-c8234fc52512}" x="134" y="43" text="BMS 1" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{31bc705a-66d8-47d6-9c9c-d213634f6f2e}" x1="160" y1="70" x2="170" y2="70" antialias="true" style="line-style:normal;line-weight:normal;filling:none;color:black" />
+        <text uuid="{0b4e1c45-db58-4977-964e-8583f83bdd62}" x="134" y="73" text="BMS 2" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{23599752-9657-4fdb-b022-09e8ae98f101}" x="22.799999999999997" y="56" text="LiFePO4 12,8V/100Ah NG" rotation="0" font="Sans Serif,7,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{b1640d21-04a1-4233-9bd0-9b67ec400295}" x="53.25714285714285" y="69" text="BAT512110620" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <text uuid="{b95b0313-e4d9-4a86-8d95-d13ebd38cc1e}" x="33.199999999999996" y="82" text="1280 Wh, M8 terminals" rotation="0" font="Sans Serif,6,-1,5,50,0,0,0,0,0" color="#000000" />
+        <line uuid="{0a1cf859-8068-4029-a19b-96aa2ec79b4d}" x1="20" y1="20" x2="60" y2="20" antialias="true" style="line-style:normal;line-weight:hight;filling:none;color:black" />
+        <line uuid="{6527a6f4-ec1f-4a15-a838-8e1c0873ec93}" x1="28" y1="28" x2="52" y2="28" antialias="true" style="line-style:normal;line-weight:hight;filling:none;color:black" />
+        <terminal x="40" y="-10" orientation="n" type="Generic" uuid="{1769e36a-991a-437c-8806-f48e48b1bad1}" name="+" />
+        <terminal x="40" y="130" orientation="s" type="Generic" uuid="{c2d85b79-5c36-42b8-b25c-3649f155dfd3}" name="-" />
+        <terminal x="170" y="40" orientation="e" type="Generic" uuid="{6527da74-cdf3-4474-903f-1c90506200ff}" name="BMS 1" />
+        <terminal x="170" y="70" orientation="e" type="Generic" uuid="{1bb585e3-8eb8-436d-9080-8f142a301ee6}" name="BMS 2" />
     </description>
 </definition>

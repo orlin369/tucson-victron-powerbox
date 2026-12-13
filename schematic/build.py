@@ -179,12 +179,15 @@ def build_elements():
         [(x - 140, "") for x in PBUS], "s",
         "W1  + comb busbar (copper, 1P, 18 mm pitch) on top terminals of F1 F3 F2 F4 F5 - fed by F1")
     bus("busbar_neg.elmt", {"en": "Negative busbar", "fr": "Barre -"}, 1340,
-        [(x - 60, "") for x in NBUS] + [(1380 - 60, "s")], "n",
-        "W2  - busbar  (system negative / single bonding point)")
+        [(x - 60, "") for x in NBUS], "n",
+        "W2  - bar  (system negative)  VEMARK ZZ-250V63, 6-pole tunnel bar, 63 A")
+    bus("busbar_pe.elmt", {"en": "PE bar", "fr": "Barre PE"}, 80,
+        [(15, "n"), (55, "")], "s", "")
 
 
 PBUS = (160, 400, 780, 1020, 1340)               # F4 F3 F1 F2 F5
-NBUS = (80, 400, 440, 780, 1020, 1270, 1340)     # A3 A2 A2-PE G1 A1 K1 A4 (+1380 PE below)
+NBUS = (80, 400, 480, 780, 1020, 1270, 1340)     # A3 A2 W3(PE2) G1 A1 K1 A4
+YPE = 730                                         # W3 PE bar (above W2, next to A2 PE lug)
 YN = 820                                          # negative busbar
 
 
@@ -262,7 +265,7 @@ def schematic():
     el("g2", C + "pv_module.elmt", 1410, 40)
     el("w1", C + "busbar_pos.elmt", 140, 200)
     el("w2", C + "busbar_neg.elmt", 60, YN)
-    el("pe", I + "earth.elmt", 1380, YN + 60)
+    el("w3", C + "busbar_pe.elmt", 425, YPE)
     el("f1", I + "breaker.elmt", 780, 260)
     el("s1", I + "switch_disconnector.elmt", 780, 350)
     el("f4", I + "breaker.elmt", 160, 300)
@@ -286,15 +289,16 @@ def schematic():
           extra=["vehicle socket: max 180 W (~15 A)", "F6 = 15 A fuse inside the plug"])
     label("g2", "G2", -170, 14, {"designation": "PV module (portable)"},
           extra=["Voc(cold) < 100 V, Isc < 20 A", "MC4, 4 mm2 solar cable"])
-    label("pe", "PE", 14, 10, {"designation": "Ground stud / bonding point"}, show=False,
-          extra=["inverter chassis + DC-", "bonded at ONE point"])
+    label("w3", "W3", 86, -14, {"designation": "PE bar (protective earth / chassis)", "manufacturer": "VEMARK",
+                               "manufacturer_reference": "ZZ-250V63"},
+          extra=["PE bar - bonded to W2 once (PE2)"])
     label("w1", "W1", 1150, 4, {"designation": "Comb busbar 1P, 5 pins, 18 mm pitch (+ bus: F1 out -> F3 F2 F4 F5)"}, show=False)
-    label("w2", "W2", 1270, 4, {"designation": "Negative busbar"}, show=False)
+    label("w2", "W2", 1270, 4, {"designation": "Negative bar, 6-pole tunnel clamp", "manufacturer": "VEMARK", "manufacturer_reference": "ZZ-250V63"}, show=False)
     label("s1", "S1", 12, -36, dict(VE, designation="Battery switch on/off 275A", manufacturer_reference="VBS127010010"), show=False,
           extra=["275 A battery switch", "main / service isolator"])
     SE = {"manufacturer": "Schneider Electric"}
-    label("k1", "K1", 0, 0, dict(SE, designation="Zelio RXM 12 V DC relay, 4 C/O, gold contacts (low level)",
-                                manufacturer_reference="RXM4GB2JD",
+    label("k1", "K1", 0, 0, dict(SE, designation="Zelio RXM 12 V DC relay, 4 C/O",
+                                manufacturer_reference="RXM4AB1JD",
                                 comment="DIN socket RXZE2M114M"), show=False)
     label("sw1", "SW1", 0, 0, {"designation": "System ON/OFF toggle switch (panel), 1 A 12 V DC"},
           show=False, extra=["ON / OFF", "(soft switch)"])
@@ -330,17 +334,17 @@ def schematic():
     wire("w1", 4, "f5", 0, "10", "6 mm²", RED, "+MPPT")
     wire("f5", 1, "a4", 0, "11", "6 mm²", RED, "+MPPT")
     # soft ON/OFF coil circuit
-    wire("sw1", 0, "f2", 1, "9", "0,5 mm²", RED, "+AUX", corners="1270,375;1020,375")
-    wire("sw1", 1, "k1", 0, "14", "0,5 mm²", RED, "+K1")
-    wire("k1", 1, "w2", 5, "25", "0,5 mm²", BLK, "-")
-    # negatives to W2 (terminals: 80 270 400 440 780 1020 1340, then 1380 below)
+    wire("sw1", 0, "f2", 1, "9", "0,75 mm²", RED, "+AUX", corners="1270,375;1020,375")
+    wire("sw1", 1, "k1", 0, "14", "0,75 mm²", RED, "+K1")
+    wire("k1", 1, "w2", 5, "25", "0,75 mm²", BLK, "-")
+    # negatives to W2 (terminals: 80 400 480 780 1020 1270 1340); 480 = PE2 bond from W3
     wire("a3", "$a3_OUT-", "w2", 0, "20", "6 mm²", BLK, "-")
     wire("a2", "$a2_DC-", "w2", 1, "21", "6 mm²", BLK, "-")
-    wire("a2", "$a2_PE lug", "w2", 2, "PE1", "4 mm²", GRN, "PE")
+    wire("a2", "$a2_PE lug", "w3", 0, "PE1", "4 mm²", GRN, "PE")
     wire("g1", "$g1_-", "w2", 3, "22", "10 mm²", BLK, "-")
     wire("a1", "$a1_GND", "w2", 4, "23", "0,75 mm²", BLK, "-")
     wire("a4", "$a4_BAT-", "w2", 6, "24", "6 mm²", BLK, "-")
-    wire("w2", 7, "pe", 0, "PE2", "6 mm²", GRN, "PE")
+    wire("w3", 1, "w2", 2, "PE2", "6 mm²", GRN, "PE bond")
     # vehicle input
     wire("x1", 0, "f6", 0, "30", "2,5 mm²", RED, "+CAR")
     wire("f6", 1, "a3", 0, "31", "2,5 mm²", RED, "+CAR")
@@ -356,13 +360,13 @@ def schematic():
     wire("a2", "$a2_N", "x2", "$x2_N", "N", "", BLU, "230V~ N")
     wire("a2", "$a2_PE", "x2", "$x2_PE", "PE", "", GRN, "PE (floating output)")
     # control signals: BMS outputs -> K1 NO contacts -> device remote inputs
-    wire("k11", 0, "a2", "$a2_Rem H", "53", "0,5 mm²", BLU, "ATD via K1")
-    wire("a1", "$a1_Load", "k11", 1, "50", "0,5 mm²", BLU, "ATD load disconnect",
+    wire("k11", 0, "a2", "$a2_Rem H", "53", "0,75 mm²", BLU, "ATD via K1")
+    wire("a1", "$a1_Load", "k11", 1, "50", "0,75 mm²", BLU, "ATD load disconnect",
          corners="1065,700;490,700")
-    wire("k12", 0, "a3", "$a3_Rem H", "54", "0,5 mm²", BLU, "ATC via K1")
-    wire("a1", "$a1_Charge", "k12", 1, "51", "0,5 mm²", BLU, "ATC charge disconnect",
+    wire("k12", 0, "a3", "$a3_Rem H", "54", "0,75 mm²", BLU, "ATC via K1")
+    wire("a1", "$a1_Charge", "k12", 1, "51", "0,75 mm²", BLU, "ATC charge disconnect",
          corners="1110,760;190,760")
-    wire("a1", "$a1_RL", "a1", "$a1_RH", "52", "0,5 mm²", BLU, "remote on/off bridge",
+    wire("a1", "$a1_RL", "a1", "$a1_RH", "52", "0,75 mm²", BLU, "remote on/off bridge",
          corners="1190,550;1220,550")
     # contact terminal numbers
     for cid, (t1, t2), rot in (("k11", ("11", "14"), 0), ("k12", ("21", "24"), 0)):
@@ -380,7 +384,7 @@ def schematic():
         "1  SW1 ON -> K1 pulls in -> its NO contacts pass the BMS signals: ATD (50) -> A2 Rem H, ATC (51) -> A3 Rem H.",
         "   SW1 OFF -> K1 drops -> inverter and Orion switch off (MPPT keeps solar charging). The BMS keeps priority: ATD/ATC low = off whatever SW1 says.",
         "2  S1 (275 A) stays the main / service isolator. Remove the factory wire bridge L-H on A2 and the wire loop on A3.",
-        "3  K1 = Schneider Zelio RXM4GB2JD 12 V DC, 4 C/O gold contacts, DIN socket RXZE2M114M. K1.3 / K1.4 spare. Coil ~0,9 W while ON only.",
+        "3  K1 = Schneider Zelio RXM4AB1JD 12 V DC, 4 C/O (gold RXM4GB2JD optional), DIN socket RXZE2M114M. K1.3 / K1.4 spare. Coil ~0,9 W while ON only.",
         "   A1 RL-RH bridge keeps the BMS on. Pre-alarm output not used.",
         "4  Orion XS is non-isolated: car negative (32) = system negative W2. Orion and MPPT never charge at the same time.",
         "5  Colours: red +12 V, black -, green/yellow PE, blue signal, brown BMS cord / AC L. Thick = 6-10 mm2. Sections: folio 3.",
@@ -405,9 +409,9 @@ def cover():
         ("A3  Victron Orion XS 12/12-50A DC-DC  ORI121217040  (fed from car 12 V socket)", 80, 380),
         ("A4  Victron SmartSolar MPPT 100/20  SCC110020160R", 80, 400),
         ("S1  Victron Battery switch on/off 275A  VBS127010010", 80, 420),
-        ("W1  + comb busbar linking F1 F3 F2 F4 F5 on the DIN rail,  W2  - busbar", 80, 440),
+        ("W1  + comb busbar linking F1 F3 F2 F4 F5 on the DIN rail,  W2  - bar + W3 PE bar (2x VEMARK ZZ-250V63)", 80, 440),
         ("F1-F5  DC miniature circuit breakers Schneider Acti9 C60H-DC 1P (DIN rail),  F2 = AUX auxiliary supply,  F6 fuse in 12 V plug", 80, 460),
-        ("SW1 + K1  soft ON/OFF: toggle switch + Schneider Zelio RXM4GB2JD (12 V DC, 4 C/O, gold) on RXZE2M114M DIN socket", 80, 480),
+        ("SW1 + K1  soft ON/OFF: toggle switch + Schneider Zelio RXM4AB1JD (12 V DC, 4 C/O) on RXZE2M114M DIN socket", 80, 480),
         ("Operating concept", 60, 510),
         ("- Car running: Orion XS charges G1 from the 12 V socket, input limited to 13 A (socket max 180 W).", 80, 530),
         ("- Parked: SmartSolar charges G1 from a PV module. Orion and MPPT are not used at the same time.", 80, 550),
@@ -430,23 +434,23 @@ def schedule():
         ["1", "G1 +", "S1", "10 mm2", "red", "(none)", "M8 lug, keep < 0,3 m"],
         ["2", "S1", "F1", "10 mm2", "red", "(none)", "keep short"],
         ["3", "F1", "W1 comb feed-in", "10 mm2", "red", "F1 50 A", ""],
-        ["22", "G1 -", "W2 -bus", "10 mm2", "black", "-", "M8 lug"],
+        ["22", "G1 -", "W2 -bar", "10 mm2", "black", "-", "M8 lug / ferrule"],
         ["4/5", "W1", "F4 -> A3 OUT+", "6 mm2", "red", "F4 25 A", "Orion out <= 15 A"],
         ["6/7", "W1", "F3 -> A2 DC+", "6 mm2", "red", "F3 40 A", "manual: 4 mm2 < 1,5 m"],
         ["8/9", "W1", "F2 (AUX) -> A1 Bat+", "0,75 mm2", "red", "F2 1 A", "manual: 0,3-2,5 A"],
         ["10/11", "W1", "F5 -> A4 BAT+", "6 mm2", "red", "F5 25 A", "manual: 25-30 A"],
-        ["20,21,23,24", "A3/A2/A1/A4 -", "W2 -bus", "as + wire", "black", "-", ""],
-        ["PE1", "A2 PE lug", "W2", "4 mm2", "green/yel", "-", ">= half of DC cable"],
-        ["PE2", "W2", "PE stud", "6 mm2", "green/yel", "-", "single bonding point"],
+        ["20,21,23,24", "A3/A2/A1/A4 -", "W2 -bar", "as + wire", "black", "-", ""],
+        ["PE1", "A2 PE lug", "W3 PE bar", "4 mm2", "green/yel", "-", ">= half of DC cable"],
+        ["PE2", "W3 PE bar", "W2 -bar", "6 mm2", "green/yel", "-", "single bonding point"],
         ["30/31", "X1 +", "F6 -> A3 IN+", "2,5 mm2", "red", "F6 15 A", "<= 3 m, in-plug fuse"],
         ["32", "X1 -", "A3 IN-", "2,5 mm2", "black", "-", "car chassis negative"],
         ["40/41", "G2 +/-", "A4 PV+/PV-", "4 mm2", "red/black", "-", "solar cable, MC4"],
-        ["50", "A1 Load", "K1 11", "0,5 mm2", "blue", "F2", "remove A2 wire bridge"],
-        ["51", "A1 Charge", "K1 21", "0,5 mm2", "blue", "F2", "remove A3 wire loop"],
-        ["52", "A1 RL", "A1 RH", "0,5 mm2", "blue", "-", "BMS on bridge"],
-        ["53/54", "K1 14/24", "A2 RemH / A3 RemH", "0,5 mm2", "blue", "F2", "via K1 NO contacts"],
-        ["9/14", "F2 (AUX)", "SW1 -> K1 A1", "0,5 mm2", "red", "F2 1 A", "soft ON/OFF"],
-        ["25", "K1 A2", "W2", "0,5 mm2", "black", "-", ""],
+        ["50", "A1 Load", "K1 11", "0,75 mm2", "blue", "F2", "remove A2 wire bridge"],
+        ["51", "A1 Charge", "K1 21", "0,75 mm2", "blue", "F2", "remove A3 wire loop"],
+        ["52", "A1 RL", "A1 RH", "0,75 mm2", "blue", "-", "BMS on bridge"],
+        ["53/54", "K1 14/24", "A2 RemH / A3 RemH", "0,75 mm2", "blue", "F2", "via K1 NO contacts"],
+        ["9/14", "F2 (AUX)", "SW1 -> K1 A1", "0,75 mm2", "red", "F2 1 A", "soft ON/OFF"],
+        ["25", "K1 A2", "W2", "0,75 mm2", "black", "-", ""],
         ["BMS1/2", "G1 BMS cords", "A1 BMS 1/2", "M8 cord", "-", "-", "factory cords"],
     ]
     y0, dy = 70, 18
@@ -484,7 +488,7 @@ def schedule():
         "- W1 comb busbar: rated >= 63 A, must fit C60H-DC terminals; S1 feeds F1 bottom terminal, F1 top terminal drives W1",
         "  (check C60H-DC polarity / supply direction for bottom feed).",
         "- F2 = AUX auxiliary supply (self-consumption): smallBMS + K1 coil (~0,1 A total); F2 OFF = BMS off -> ATD/ATC low -> loads off.",
-        "- K1: RXM4GB2JD (gold contacts for mA signals), socket RXZE2M114M; optional coil diode module RXM040W - verify codes.",
+        "- K1: RXM4AB1JD (order list), socket RXZE2M114M; gold RXM4GB2JD is better for mA signals; optional coil diode RXM040W.",
     ]
     for i, s in enumerate(sets):
         text(s, 40, yb + 16 * i, f)
