@@ -1,10 +1,22 @@
 # Hyundai Tucson + Victron Power System
 
-[Tucson.FCStd](3d/Tucson.FCStd) is the current design: three compartments on a 20 mm MDF base (all wooden parts are 20 mm MDF) — inverter (left), battery (middle), MPPT and Orion XS (right) — closed at the back by a full-height rear panel along the whole base. The left and right compartments are equal, 92.3 mm each (base edge to divider face; the base length keeps them linked). 429.8 × 190 × 371.9 mm (30.4 L); nothing is mounted outside the base footprint.
+[Tucson.FCStd](mechanical/Tucson.FCStd) is the current design: three compartments on a 20 mm MDF base (all wooden parts are 20 mm MDF) — inverter (left), battery (middle), MPPT and Orion XS (right) — closed at the back by a full-height rear panel along the whole base. The left and right compartments are equal, 92.3 mm each (base edge to divider face; the base length keeps them linked). Outer envelope is 429.8 × 220.0 × 401.9 mm (38.0 L); nothing is mounted outside the base footprint.
 
-![Current layout](3d/renders/current.png)
+![Current layout](mechanical/renders/current.png)
 
-Preview renders of the current and earlier layouts are in [3d/renders/](3d/renders/); earlier FreeCAD versions live in the git history. [3d/renders/views/](3d/renders/views/) holds the current layout from all sides (four isometric corners, front, back, left, right, top) and two views with the cooling clearances drawn as translucent boxes; [overview.png](3d/renders/views/overview.png) shows them all on one sheet. Workshop cutting & CNC drawings for the wood panels and aluminium plates are in [3d/tucson_cut_list.pdf](3d/tucson_cut_list.pdf).
+## System Specifications
+
+| Parameter | Value | Notes |
+|---|---|---|
+| **Outer dimensions (`W × D × H`)** | **429.8 × 220.0 × 401.9 mm** | 20 mm MDF enclosure ([Tucson.FCStd](mechanical/Tucson.FCStd)) |
+| **Volume** | **38.0 L** | `0.4298 × 0.2200 × 0.4019 m³` |
+| **Estimated total mass** | **~20.9 kg** | Battery 9.0 kg, Inverter 2.7 kg, MPPT 0.65 kg, Orion XS 0.33 kg, BMS 0.10 kg, Switch 0.20 kg, 20 mm MDF (~6.1 kg at ~740 kg/m³), 3 mm Al plates (0.30 kg), DIN/cables/hardware (~1.5 kg) |
+| **Battery capacity** | **1280 Wh** (`12.8 V / 100 Ah`) | Usable at 80% DoD (20% → 100%): ~1024 Wh |
+| **Discharge time at full power** | **~5.3 h** (100% → 0%) / **~4.3 h** (100% → 20%) | Inverter `12/250` continuous full load **200 W AC** (250 VA), ~84% efficiency + ~2 W BMS/relay ≈ **240 W DC** (~18.6 A) |
+| **Charge time — Driving (Orion XS)** | **~7.5–8.5 h** (0% → 100%) / **~6.0–6.8 h** (20% → 100%) | Tucson 12 V socket limited to ≤ 13 A (~150–170 W net into battery) |
+| **Charge time — Solar (MPPT 100/20)** | **~7.5–8.5 sun h** (200 W panel, ~150–170 W real) / **~4.7 h** at MPPT max (20 A / ~275 W) | 20% → 100%: **~6.0–6.8 sun h** (200 W panel) or **~3.7 h** (at 20 A max) |
+
+Preview renders of the current and earlier layouts are in [mechanical/renders/](mechanical/renders/); earlier FreeCAD versions live in the git history. [mechanical/renders/views/](mechanical/renders/views/) holds the current layout from all sides (four isometric corners, front, back, left, right, top) and two views with the cooling clearances drawn as translucent boxes; [overview.png](mechanical/renders/views/overview.png) shows them all on one sheet. Workshop cutting & CNC drawings for the wood panels and aluminium plates are in [mechanical/tucson_cut_list.pdf](mechanical/tucson_cut_list.pdf); ready-to-cut DXF files (per part + nested MDF sheet) are in [mechanical/cnc/](mechanical/cnc/).
 
 1. **Inverter compartment** — inverter in vertical wall mounting (manual option 3, fan end down) on the outer face of Divider 1, directly beside the battery, its top 6 mm below the divider edge. The smallBMS lies flat on the base under it (long side front to back, LEDs up). Vented ends point up and down; the closed long side faces the battery. Check on the unit which end carries the fan: that end goes down. The model shows the DC end up.
 2. **Battery compartment** — battery held between Divider 1, Divider 2 and the rear panel; terminal edge to the front. The ON/OFF switch sits on the inner face of the rear panel over the rear half of the battery lid, 10 mm above the terminals, knob to the front; it needs a terminal cover in front of the knob.
@@ -23,7 +35,7 @@ Preview renders of the current and earlier layouts are in [3d/renders/](3d/rende
 
 Measure inverter and Orion XS temperatures under real load during commissioning.
 
-Earlier versions of the model are in the git history (`git log -- 3d/Tucson.FCStd`).
+Earlier versions of the model are in the git history (`git log -- mechanical/Tucson.FCStd`).
 
 Layout rules (Victron manuals): inverter, Orion XS and MPPT never directly above the battery; inverter 10 cm free at its vented ends and cover face (long sides closed); Orion XS vertical, terminals down, 10 cm free around; MPPT vertical, terminals down, 10 cm free above and below.
 
@@ -35,11 +47,11 @@ This fit study excludes external airflow space, cable bends and pass-throughs, f
 
 Isometric views of the 38 L box (`429.8 × 220.0 × 401.9 mm`) placed in the Hyundai Tucson NX4 luggage compartment (against the rear seat backrest, clearing the left wheel arch and parcel shelf):
 
-![Tucson luggage compartment fit — tailgate right isometric](3d/renders/views/boot-fit-iso-tailgate-right.png)
+![Tucson luggage compartment fit — tailgate right isometric](mechanical/renders/views/boot-fit-iso-tailgate-right.png)
 
-![Tucson luggage compartment fit — tailgate left isometric](3d/renders/views/boot-fit-iso-tailgate-left.png)
+![Tucson luggage compartment fit — tailgate left isometric](mechanical/renders/views/boot-fit-iso-tailgate-left.png)
 
-Additional boot-fit views: [from tailgate](3d/renders/views/boot-fit-from-tailgate.png), [side profile](3d/renders/views/boot-fit-side.png), [top plan](3d/renders/views/boot-fit-top.png), [overview render](3d/renders/views/boot-fit-iso-tailgate-left.png).
+Additional boot-fit views: [from tailgate](mechanical/renders/views/boot-fit-from-tailgate.png), [side profile](mechanical/renders/views/boot-fit-side.png), [top plan](mechanical/renders/views/boot-fit-top.png), [overview render](mechanical/renders/views/boot-fit-iso-tailgate-left.png).
 
 ---
 

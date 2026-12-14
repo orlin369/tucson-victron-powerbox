@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Generate 3d/tucson_cut_list.pdf (A4 landscape, 3 pages) for the TUCSON power box enclosure.
+"""Generate mechanical/tucson_cut_list.pdf (A4 landscape, 3 pages) for the TUCSON power box enclosure.
 
-All dimensions come from 3d/Tucson.FCStd (38.0 L). Edit the constants below after a model
-change and re-run:  python3 3d/tucson_cut_list.py
-Needs pycairo; the 3D reference picture is 3d/renders/views/iso-front-left.png.
+All dimensions come from mechanical/Tucson.FCStd (38.0 L). Edit the constants below after a model
+change and re-run:  python3 mechanical/tucson_cut_list.py
+Needs pycairo; the 3D reference picture is mechanical/renders/views/iso-front-left.png.
 """
 import math
 from pathlib import Path
@@ -178,7 +178,7 @@ class Page:
         self.text(40, 50, "TUCSON — Victron Power Box  |  Enclosure Cut List & CNC Drawings", 11.5, DARK, bold=True)
         self.text(40, 64, subtitle, 7, GREY)
         self.text(W - 40, 50, f"Page {n} / 3", 9.5, BLUE, bold=True, align="r")
-        self.text(W - 40, 64, "Units: mm  |  CAD: 3d/Tucson.FCStd (38.0 L)", 7, GREY, align="r")
+        self.text(W - 40, 64, "Units: mm  |  CAD: mechanical/Tucson.FCStd (38.0 L)", 7, GREY, align="r")
         self.line(28, H - 56, W - 28, H - 56, col=(0.80, 0.80, 0.80), lw=0.8)
         self.text(40, H - 40, f"Overall Box: {BOX[0]} × {BOX[1]} × {BOX[2]} mm  |  ALL wooden parts: {MAT}  |  "
                   "Al Plates: 3.0 mm Sheet  |  Tolerance: ±0.5 mm", 6.6, GREY)
