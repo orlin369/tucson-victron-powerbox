@@ -21,6 +21,8 @@ BASE = (429.8, 220.0)          # P1  x * y
 REAR = (429.8, 381.9)          # P2  x * height
 DIV = (200.0, 381.9)           # P3  y (depth) * height, qty 2
 BAY_L, BAY_C, BAY_R = 92.3, 205.2, 92.3
+BATTEN = (205.2, 20.0)         # B1 battery front stop, cut from the same 20 mm MDF
+MAT = "20.0 mm MDF (\u041c\u0414\u0424)"
 DIV_X = (102.3, 327.5)         # divider centre lines on the base
 # identical upright slot in both dividers (stadium, R12.5, 2x O25 c-c 11)
 SLOT_Y = (170.0, 195.0)        # from the front edge
@@ -178,8 +180,8 @@ class Page:
         self.text(W - 40, 50, f"Page {n} / 3", 9.5, BLUE, bold=True, align="r")
         self.text(W - 40, 64, "Units: mm  |  CAD: 3d/Tucson.FCStd (38.0 L)", 7, GREY, align="r")
         self.line(28, H - 56, W - 28, H - 56, col=(0.80, 0.80, 0.80), lw=0.8)
-        self.text(40, H - 40, f"Overall Box: {BOX[0]} × {BOX[1]} × {BOX[2]} mm  |  Wood: 20.0 mm Particleboard "
-                  "(ПДЧ) or Plywood  |  Al Plates: 3.0 mm Sheet  |  Tolerance: ±0.5 mm", 6.6, GREY)
+        self.text(40, H - 40, f"Overall Box: {BOX[0]} × {BOX[1]} × {BOX[2]} mm  |  ALL wooden parts: {MAT}  |  "
+                  "Al Plates: 3.0 mm Sheet  |  Tolerance: ±0.5 mm", 6.6, GREY)
         self.text(W - 40, H - 40, f"Rev: {REV}", 6.6, GREY, bold=True, align="r")
 
 
@@ -187,15 +189,16 @@ class Page:
 def page1(p):
     p.frame(1, "Master Cut List, Material Specification, Edge Banding & Assembly Reference")
     x0 = 40
-    p.text(x0, 96, "1. WOODEN PANELS — 20.0 mm Particleboard (ПДЧ) / Plywood  [WOOD SHOP / CNC]", 8.5, BLUE, bold=True)
+    p.text(x0, 96, f"1. WOODEN PARTS — ALL {MAT}  [WOOD SHOP / CNC]", 8.5, BLUE, bold=True)
     cols = [("ID", 28), ("Panel Name", 128), ("Qty", 26), ("Cut Size (mm)", 82), ("Thk", 32), ("CNC Machining", 110), ("Edge Band (Кант)", 74)]
     y = p.table(x0, 104, cols, [
         ["P1", "Base (Основа)", "1", f"{BASE[0]} × {BASE[1]}", "20.0", "None (solid)", "Front + L + R"],
         ["P2", "Rear Panel (Заден панел)", "1", f"{REAR[0]} × {REAR[1]}", "20.0", "None (solid)", "Top + L + R"],
         ["P3", "Divider (Преграда) — L & R", "2", f"{DIV[0]} × {DIV[1]}", "20.0", "Slot 25×36 (R12.5), p.3", "Front + Top"],
+        ["B1", "Battery stop batten (Летва)", "1", f"{BATTEN[0]} × {BATTEN[1]}", "20.0", "None (strip of the MDF)", "Seal / paint"],
     ])
-    area = (BASE[0] * BASE[1] + REAR[0] * REAR[1] + 2 * DIV[0] * DIV[1]) / 1e6
-    p.text(x0, y + 12, f"Total net wood area: {area:.3f} m²  (4 boards: P1, P2, 2× P3)   |   Recommended saw sheet: ~900 × 650 mm (incl. kerf & trim)", 6.6, GREY)
+    area = (BASE[0] * BASE[1] + REAR[0] * REAR[1] + 2 * DIV[0] * DIV[1] + BATTEN[0] * BATTEN[1]) / 1e6
+    p.text(x0, y + 12, f"Total net wood area: {area:.3f} m²  (P1, P2, 2× P3, B1 \u2014 all 20 mm MDF)   |   Recommended saw sheet: ~900 × 650 mm (incl. kerf & trim)", 6.6, GREY)
     p.text(x0, y + 34, "2. ALUMINIUM PLATES — 3.0 mm Smooth Aluminium Sheet  [METAL — NOT WOOD]", 8.5, ALU_E, bold=True)
     cols2 = [("ID", 28), ("Plate Name", 128), ("Qty", 26), ("Cut Size (mm)", 82), ("Thk", 32), ("Finish & Mounting", 184)]
     y2 = p.table(x0, y + 42, cols2, [
@@ -210,15 +213,15 @@ def page1(p):
     p.rect(x0, ny, 480, 172, fill=PANEL_BG, stroke=(0.82, 0.82, 0.82), lw=0.6)
     p.text(x0 + 9, ny + 16, "WORKSHOP & CNC MACHINING NOTES (READ BEFORE CUTTING)", 8, DARK, bold=True)
     notes = [
-        ("1. BOARD THICKNESS (20 mm vs 18 mm): Model uses 20.0 mm panels. Standard BG ПДЧ is often 18 mm —",
-         "   confirm exact board thickness before cutting! (With 18 mm board, central bay widens by +4 mm unless adjusted.)"),
-        ("2. EDGE BANDING (Кант): Dimensions shown are FINISHED sizes (incl. 0.8–1.0 mm ABS edge banding if applied).",
+        ("1. MATERIAL: ALL wooden parts are 20.0 mm MDF (МДФ) \u2014 P1, P2, both P3 and the B1 batten. Every dimension",
+         "   assumes 20 mm: do NOT substitute 18/19 mm board (bays and heights would change). Moisture-resistant MDF preferred."),
+        ("2. EDGES (Кант): sizes are FINISHED sizes (incl. 0.8–1.0 mm ABS banding if applied). Seal/paint all MDF edges.",
          "   Band only the exposed edges listed above; leave butt-joint mating edges unbanded for square assembly."),
         ("3. DIVIDERS ARE ONE PART (qty 2): identical upright slot 25 × 36 mm, 5.0 mm rear web (Page 3).",
          "   Cut both the same; either face can point outwards. Mill with Ø8–10 mm bit; line the slot with rubber edge trim."),
         ("4. ROUNDING: 429.8 → 430.0 mm and 381.9 → 382.0 mm are acceptable (±0.5 mm) if P1 & P2 match identically,",
          "   and P2 and both P3 have the exact same height (381.9 / 382.0 mm)."),
-        ("5. ASSEMBLY FASTENERS: butt-joint + wood glue, 14 × Confirmat 7 × 50 mm (24 pcs ordered) on centrelines (Page 2).",
+        ("5. ASSEMBLY: butt-joint + wood glue, 14 × Confirmat 7 × 50 mm (24 pcs ordered), pre-drilled with a Confirmat step bit (Page 2).",
          "   Device screws, battery batten/strap and D-rings: drill on assembly (see 3D model, group “Mounting”)."),
     ]
     yy = ny + 32
@@ -252,7 +255,7 @@ def page1(p):
     # nesting
     nx, ny2, nw, nh = 552, 352, 250, 186
     p.rect(nx, ny2, nw, nh, fill=(1, 1, 1), stroke=(0.82, 0.82, 0.82), lw=0.6)
-    p.text(nx + 9, ny2 + 16, "SUGGESTED PANEL NESTING (20 mm Wood)", 8, BLUE, bold=True)
+    p.text(nx + 9, ny2 + 16, "SUGGESTED NESTING (20 mm MDF)", 8, BLUE, bold=True)
     s = 0.245
     ox, oy = nx + 14, ny2 + 26
     sw = (REAR[0] + 2 * DIV[0]) * s + 8
@@ -266,17 +269,19 @@ def page1(p):
     board(ox + REAR[0] * s + 2, oy, DIV[0], DIV[1], "P3", "200×382")
     board(ox + (REAR[0] + DIV[0]) * s + 4, oy, DIV[0], DIV[1], "P3", "200×382")
     board(ox, oy + REAR[1] * s + 2, BASE[0], BASE[1], "P1 Base", "429.8×220.0")
+    p.rect(ox + BASE[0] * s + 4, oy + REAR[1] * s + 2, BATTEN[0] * s, BATTEN[1] * s, fill=WOOD, stroke=WOOD_E, lw=0.6)
+    p.text(ox + BASE[0] * s + 4 + BATTEN[0] * s / 2, oy + REAR[1] * s + 2 + BATTEN[1] * s + 8, "B1 batten 205.2×20", 5.4, GREY, align="c")
     p.text(ox + (REAR[0] + 2 * DIV[0]) * s / 2 + REAR[0] * s / 2 + 4, oy + REAR[1] * s + 2 + BASE[1] * s / 2 + 2,
            "Offcut", 5.8, GREY, align="c")
 
 
 # ======================================================================== page 2
 def page2(p):
-    p.frame(2, "2D Workshop Drawings — P1 Base & P2 Rear Panel (20.0 mm Wood)")
+    p.frame(2, "2D Workshop Drawings — P1 Base & P2 Rear Panel (20.0 mm MDF)")
     # ---- P1 base, top view: page x right = model x, page y down = model -y (front at bottom)
     s = 0.80
     bx, by = 76, 200
-    p.text(70, 108, "P1 — BASE (Основа)   |   Qty: 1   |   20.0 mm Wood", 9, BLUE, bold=True)
+    p.text(70, 108, "P1 — BASE (Основа)   |   Qty: 1   |   20.0 mm MDF", 9, BLUE, bold=True)
     p.text(70, 120, "Top view (looking down). Dashed zones = mating panels sitting ON TOP of Base.", 6.4, GREY)
     bw, bh = BASE[0] * s, BASE[1] * s
     p.rect(bx, by, bw, bh, fill=WOOD, stroke=WOOD_E, lw=1.0)
@@ -316,7 +321,7 @@ def page2(p):
     s2 = 0.74
     rx, ry = 478, 160
     rw, rh = REAR[0] * s2, REAR[1] * s2
-    p.text(rx, 108, "P2 — REAR PANEL (Заден панел)   |   Qty: 1   |   20.0 mm Wood", 9, BLUE, bold=True)
+    p.text(rx, 108, "P2 — REAR PANEL (Заден панел)   |   Qty: 1   |   20.0 mm MDF", 9, BLUE, bold=True)
     p.text(rx, 120, "Inner face view (sits ON TOP of Base). Dashed = both P3 dividers & DIN rail zone.", 6.4, GREY)
     p.rect(rx, ry, rw, rh, fill=WOOD, stroke=WOOD_E, lw=1.0)
     for xc in DIV_X:
@@ -374,11 +379,11 @@ def divider(p, ox, oy, s, title, sub, refs=(), slot_dims=True):
 
 
 def page3(p):
-    p.frame(3, "CNC Slot Drawing — P3 Divider (qty 2, identical) & Aluminium Plates (3.0 mm)")
+    p.frame(3, "CNC Slot Drawing — P3 Divider (qty 2, identical, 20.0 mm MDF) & Aluminium Plates (3.0 mm)")
     s = 0.80
     oy = 162
     divider(p, 92, oy, s, "P3 — DIVIDER (×2, identical part)",
-            f"Qty: 2  |  {DIV[0]} × {DIV[1]} × 20.0 mm  |  Slot 25 × 36 mm upright")
+            f"Qty: 2  |  {DIV[0]} × {DIV[1]} × 20.0 mm MDF  |  Slot 25 × 36 mm upright")
     divider(p, 400, oy, s, "AS INSTALLED (reference only)",
             "Outer faces: left P3 carries the inverter, right P3 the M1/M2 plates.",
             refs=[(M2_REF, "M2 Orion plate (right P3)", ALU), (M1_REF, "M1 MPPT plate (right P3)", ALU),

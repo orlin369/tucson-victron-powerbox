@@ -1,6 +1,6 @@
 # Hyundai Tucson + Victron Power System
 
-[Tucson.FCStd](3d/Tucson.FCStd) is the current design: three compartments on a 20 mm particleboard base — inverter (left), battery (middle), MPPT and Orion XS (right) — closed at the back by a full-height rear panel along the whole base. The left and right compartments are equal, 92.3 mm each (base edge to divider face; the base length keeps them linked). 429.8 × 190 × 371.9 mm (30.4 L); nothing is mounted outside the base footprint.
+[Tucson.FCStd](3d/Tucson.FCStd) is the current design: three compartments on a 20 mm MDF base (all wooden parts are 20 mm MDF) — inverter (left), battery (middle), MPPT and Orion XS (right) — closed at the back by a full-height rear panel along the whole base. The left and right compartments are equal, 92.3 mm each (base edge to divider face; the base length keeps them linked). 429.8 × 190 × 371.9 mm (30.4 L); nothing is mounted outside the base footprint.
 
 ![Current layout](3d/renders/current.png)
 
