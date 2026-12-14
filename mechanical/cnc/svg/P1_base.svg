@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1020" height="680" viewBox="-40.0 -60.0 509.8 340.0" font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="-40.0" y="-60.0" width="509.8" height="340.0" fill="#fff"/>
+<text x="-36.0" y="-46.0" font-size="9.00" font-weight="bold">P1  Base</text>
+<text x="-36.0" y="-36.00" font-size="4.95">429.8 x 220 x 20 mm MDF  |  qty 1</text>
+<text x="-36.0" y="-29.25" font-size="4.95">rev 38L  |  identical dividers, Confirmat 7x50, all MDF 20 mm</text>
+<path d="M0.000,220.000 L429.800,220.000 L429.800,0.000 L0.000,0.000 L0.000,220.000 Z" fill="#e9dcc4" stroke="#111" stroke-width="0.8"/>
+<circle cx="46.150" cy="10.000" r="2.500" fill="#fff" stroke="#1565c0" stroke-width="0.6"/>
+<circle cx="140.000" cy="10.000" r="2.500" fill="#fff" stroke="#1565c0" stroke-width="0.6"/>
+<circle cx="289.800" cy="10.000" r="2.500" fill="#fff" stroke="#1565c0" stroke-width="0.6"/>
+<circle cx="383.650" cy="10.000" r="2.500" fill="#fff" stroke="#1565c0" stroke-width="0.6"/>
+<circle cx="102.300" cy="155.000" r="2.500" fill="#fff" stroke="#1565c0" stroke-width="0.6"/>
+<circle cx="102.300" cy="65.000" r="2.500" fill="#fff" stroke="#1565c0" stroke-width="0.6"/>
+<circle cx="327.500" cy="155.000" r="2.500" fill="#fff" stroke="#1565c0" stroke-width="0.6"/>
+<circle cx="327.500" cy="65.000" r="2.500" fill="#fff" stroke="#1565c0" stroke-width="0.6"/>
+<text x="8.00" y="212.00" font-size="6.60" fill="#555">FRONT EDGE</text>
+<text x="160.00" y="16.00" font-size="6.60" fill="#555">REAR EDGE (under P2)</text>
+<text x="150.00" y="115.00" font-size="9.90" fill="#555">P1 BASE  MDF 20  x1</text>
+<text x="214.9" y="234.0" font-size="7" text-anchor="middle" font-weight="bold">429.8</text>
+<text x="-6.0" y="110.0" font-size="7" text-anchor="middle" font-weight="bold" transform="rotate(-90 -6.0 110.0)">220</text>
+<text x="50.15" y="8.50" font-size="3.6" fill="#1565c0">(46.15, 210)</text>
+<text x="144.00" y="8.50" font-size="3.6" fill="#1565c0">(140, 210)</text>
+<text x="293.80" y="8.50" font-size="3.6" fill="#1565c0">(289.8, 210)</text>
+<text x="387.65" y="8.50" font-size="3.6" fill="#1565c0">(383.65, 210)</text>
+<text x="106.30" y="153.50" font-size="3.6" fill="#1565c0">(102.3, 65)</text>
+<text x="106.30" y="63.50" font-size="3.6" fill="#1565c0">(102.3, 155)</text>
+<text x="331.50" y="153.50" font-size="3.6" fill="#1565c0">(327.5, 65)</text>
+<text x="331.50" y="63.50" font-size="3.6" fill="#1565c0">(327.5, 155)</text>
+<rect x="-36.0" y="246.0" width="4.0" height="4.0" fill="none" stroke="#111" stroke-width="0.8"/>
+<text x="-30.0" y="250.0" font-size="4.0" fill="#111">01_OUTLINE_CUT_THRU</text>
+<rect x="21.6" y="246.0" width="4.0" height="4.0" fill="none" stroke="#c62828" stroke-width="0.8"/>
+<text x="27.6" y="250.0" font-size="4.0" fill="#c62828">02_INNER_CUT_THRU</text>
+<rect x="74.4" y="246.0" width="4.0" height="4.0" fill="none" stroke="#1565c0" stroke-width="0.8"/>
+<text x="80.4" y="250.0" font-size="4.0" fill="#1565c0">03_DRILL_D5_THRU</text>
+<rect x="124.8" y="246.0" width="4.0" height="4.0" fill="none" stroke="#00838f" stroke-width="0.8"/>
+<text x="130.8" y="250.0" font-size="4.0" fill="#00838f">04_DRILL_D4.5_THRU</text>
+<rect x="180.0" y="246.0" width="4.0" height="4.0" fill="none" stroke="#8e24aa" stroke-width="0.8"/>
+<text x="186.0" y="250.0" font-size="4.0" fill="#8e24aa">05_DRILL_D3.8_THRU_CSK7.5</text>
+<rect x="252.0" y="246.0" width="4.0" height="4.0" fill="none" stroke="#888" stroke-width="0.8"/>
+<text x="258.0" y="250.0" font-size="4.0" fill="#888">09_INFO_NOT_CUT</text>
+</svg>

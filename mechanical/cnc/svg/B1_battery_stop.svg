@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="570" height="280" viewBox="-40.0 -60.0 285.2 140.0" font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="-40.0" y="-60.0" width="285.2" height="140.0" fill="#fff"/>
+<text x="-36.0" y="-46.0" font-size="9.00" font-weight="bold">B1  Battery front stop (batten 20x20)</text>
+<text x="-36.0" y="-36.00" font-size="4.95">205.2 x 20 x 20 mm MDF  |  qty 1</text>
+<text x="-36.0" y="-29.25" font-size="4.95">rev 38L  |  identical dividers, Confirmat 7x50, all MDF 20 mm</text>
+<path d="M0.000,20.000 L205.200,20.000 L205.200,0.000 L0.000,0.000 L0.000,20.000 Z" fill="#e9dcc4" stroke="#111" stroke-width="0.8"/>
+<circle cx="27.700" cy="10.000" r="2.250" fill="#fff" stroke="#00838f" stroke-width="0.6"/>
+<circle cx="177.700" cy="10.000" r="2.250" fill="#fff" stroke="#00838f" stroke-width="0.6"/>
+<text x="60.00" y="14.00" font-size="5.50" fill="#555">B1  MDF 20x20  x1</text>
+<text x="102.6" y="34.0" font-size="7" text-anchor="middle" font-weight="bold">205.2</text>
+<text x="-6.0" y="10.0" font-size="7" text-anchor="middle" font-weight="bold" transform="rotate(-90 -6.0 10.0)">20</text>
+<text x="31.45" y="8.50" font-size="3.6" fill="#00838f">(27.7, 10)</text>
+<text x="181.45" y="8.50" font-size="3.6" fill="#00838f">(177.7, 10)</text>
+<rect x="-36.0" y="46.0" width="4.0" height="4.0" fill="none" stroke="#111" stroke-width="0.8"/>
+<text x="-30.0" y="50.0" font-size="4.0" fill="#111">01_OUTLINE_CUT_THRU</text>
+<rect x="21.6" y="46.0" width="4.0" height="4.0" fill="none" stroke="#c62828" stroke-width="0.8"/>
+<text x="27.6" y="50.0" font-size="4.0" fill="#c62828">02_INNER_CUT_THRU</text>
+<rect x="74.4" y="46.0" width="4.0" height="4.0" fill="none" stroke="#1565c0" stroke-width="0.8"/>
+<text x="80.4" y="50.0" font-size="4.0" fill="#1565c0">03_DRILL_D5_THRU</text>
+<rect x="124.8" y="46.0" width="4.0" height="4.0" fill="none" stroke="#00838f" stroke-width="0.8"/>
+<text x="130.8" y="50.0" font-size="4.0" fill="#00838f">04_DRILL_D4.5_THRU</text>
+<rect x="-36.0" y="53.0" width="4.0" height="4.0" fill="none" stroke="#8e24aa" stroke-width="0.8"/>
+<text x="-30.0" y="57.0" font-size="4.0" fill="#8e24aa">05_DRILL_D3.8_THRU_CSK7.5</text>
+<rect x="36.0" y="53.0" width="4.0" height="4.0" fill="none" stroke="#888" stroke-width="0.8"/>
+<text x="42.0" y="57.0" font-size="4.0" fill="#888">09_INFO_NOT_CUT</text>
+</svg>

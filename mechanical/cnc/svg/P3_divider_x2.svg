@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="1004" viewBox="-40.0 -60.0 280.0 501.9" font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="-40.0" y="-60.0" width="280.0" height="501.9" fill="#fff"/>
+<text x="-36.0" y="-46.0" font-size="9.00" font-weight="bold">P3  Divider (identical, both positions)</text>
+<text x="-36.0" y="-36.00" font-size="4.95">200 x 381.9 x 20 mm MDF  |  qty 2</text>
+<text x="-36.0" y="-29.25" font-size="4.95">rev 38L  |  identical dividers, Confirmat 7x50, all MDF 20 mm</text>
+<path d="M0.000,381.900 L200.000,381.900 L200.000,0.000 L0.000,0.000 L0.000,381.900 Z" fill="#e9dcc4" stroke="#111" stroke-width="0.8"/>
+<path d="M195.000,131.400 L195.000,120.400 A12.500,12.500 0 0 0 170.000,120.400 L170.000,131.400 A12.500,12.500 0 0 0 195.000,131.400 Z" fill="#fff" stroke="#c62828" stroke-width="0.8"/>
+<line x1="62.500" y1="381.900" x2="62.500" y2="349.900" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<line x1="67.500" y1="381.900" x2="67.500" y2="349.900" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<line x1="62.500" y1="349.900" x2="67.500" y2="349.900" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<line x1="152.500" y1="381.900" x2="152.500" y2="349.900" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<line x1="157.500" y1="381.900" x2="157.500" y2="349.900" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<line x1="152.500" y1="349.900" x2="157.500" y2="349.900" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<line x1="200.000" y1="319.400" x2="168.000" y2="319.400" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<line x1="200.000" y1="314.400" x2="168.000" y2="314.400" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<line x1="168.000" y1="319.400" x2="168.000" y2="314.400" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<line x1="200.000" y1="194.400" x2="168.000" y2="194.400" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<line x1="200.000" y1="189.400" x2="168.000" y2="189.400" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<line x1="168.000" y1="194.400" x2="168.000" y2="189.400" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<line x1="200.000" y1="69.400" x2="168.000" y2="69.400" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<line x1="200.000" y1="64.400" x2="168.000" y2="64.400" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<line x1="168.000" y1="69.400" x2="168.000" y2="64.400" stroke="#888" stroke-width="0.4" stroke-dasharray="3 1.5"/>
+<text x="6.00" y="16.00" font-size="6.60" fill="#555">TOP</text>
+<text x="6.00" y="373.90" font-size="5.50" fill="#555">FRONT EDGE &lt;-</text>
+<text x="120.00" y="81.90" font-size="5.50" fill="#555">REAR EDGE -&gt;</text>
+<text x="20.00" y="191.90" font-size="8.80" fill="#555">P3 DIVIDER  MDF 20  x2</text>
+<text x="20.00" y="205.90" font-size="5.50" fill="#555">slot 25 x 36 R12.5 through</text>
+<text x="100.0" y="395.9" font-size="7" text-anchor="middle" font-weight="bold">200</text>
+<text x="-6.0" y="190.9" font-size="7" text-anchor="middle" font-weight="bold" transform="rotate(-90 -6.0 190.9)">381.9</text>
+<text x="197.00" y="125.90" font-size="3.6" fill="#c62828">x 170-195, y 238-274</text>
+<rect x="-36.0" y="407.9" width="4.0" height="4.0" fill="none" stroke="#111" stroke-width="0.8"/>
+<text x="-30.0" y="411.9" font-size="4.0" fill="#111">01_OUTLINE_CUT_THRU</text>
+<rect x="21.6" y="407.9" width="4.0" height="4.0" fill="none" stroke="#c62828" stroke-width="0.8"/>
+<text x="27.6" y="411.9" font-size="4.0" fill="#c62828">02_INNER_CUT_THRU</text>
+<rect x="74.4" y="407.9" width="4.0" height="4.0" fill="none" stroke="#1565c0" stroke-width="0.8"/>
+<text x="80.4" y="411.9" font-size="4.0" fill="#1565c0">03_DRILL_D5_THRU</text>
+<rect x="124.8" y="407.9" width="4.0" height="4.0" fill="none" stroke="#00838f" stroke-width="0.8"/>
+<text x="130.8" y="411.9" font-size="4.0" fill="#00838f">04_DRILL_D4.5_THRU</text>
+<rect x="-36.0" y="414.9" width="4.0" height="4.0" fill="none" stroke="#8e24aa" stroke-width="0.8"/>
+<text x="-30.0" y="418.9" font-size="4.0" fill="#8e24aa">05_DRILL_D3.8_THRU_CSK7.5</text>
+<rect x="36.0" y="414.9" width="4.0" height="4.0" fill="none" stroke="#888" stroke-width="0.8"/>
+<text x="42.0" y="418.9" font-size="4.0" fill="#888">09_INFO_NOT_CUT</text>
+</svg>

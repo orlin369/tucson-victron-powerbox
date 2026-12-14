@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="438" height="477" viewBox="-40.0 -60.0 219.0 238.6" font-family="DejaVu Sans, Arial, sans-serif">
+<rect x="-40.0" y="-60.0" width="219.0" height="238.6" fill="#fff"/>
+<text x="-36.0" y="-46.0" font-size="9.00" font-weight="bold">M1  MPPT plate</text>
+<text x="-36.0" y="-36.00" font-size="4.95">139 x 118.6 x 3 mm Aluminium  |  qty 1</text>
+<text x="-36.0" y="-29.25" font-size="4.95">rev 38L  |  identical dividers, Confirmat 7x50, all MDF 20 mm</text>
+<path d="M0.000,118.600 L139.000,118.600 L139.000,0.000 L0.000,0.000 L0.000,118.600 Z" fill="#dfe4ea" stroke="#111" stroke-width="0.8"/>
+<circle cx="14.500" cy="113.600" r="1.900" fill="#fff" stroke="#8e24aa" stroke-width="0.6"/>
+<circle cx="14.500" cy="113.600" r="3.75" fill="none" stroke="#8e24aa" stroke-width="0.3"/>
+<circle cx="14.500" cy="5.000" r="1.900" fill="#fff" stroke="#8e24aa" stroke-width="0.6"/>
+<circle cx="14.500" cy="5.000" r="3.75" fill="none" stroke="#8e24aa" stroke-width="0.3"/>
+<circle cx="124.500" cy="113.600" r="1.900" fill="#fff" stroke="#8e24aa" stroke-width="0.6"/>
+<circle cx="124.500" cy="113.600" r="3.75" fill="none" stroke="#8e24aa" stroke-width="0.3"/>
+<circle cx="124.500" cy="5.000" r="1.900" fill="#fff" stroke="#8e24aa" stroke-width="0.6"/>
+<circle cx="124.500" cy="5.000" r="3.75" fill="none" stroke="#8e24aa" stroke-width="0.3"/>
+<circle cx="10.200" cy="86.300" r="2.250" fill="#fff" stroke="#00838f" stroke-width="0.6"/>
+<circle cx="10.200" cy="32.300" r="2.250" fill="#fff" stroke="#00838f" stroke-width="0.6"/>
+<circle cx="128.800" cy="86.300" r="2.250" fill="#fff" stroke="#00838f" stroke-width="0.6"/>
+<circle cx="128.800" cy="32.300" r="2.250" fill="#fff" stroke="#00838f" stroke-width="0.6"/>
+<text x="30.00" y="63.60" font-size="5.50" fill="#555">M1 MPPT PLATE  ALU 3  x1</text>
+<text x="30.00" y="71.60" font-size="3.85" fill="#555">&lt;- FRONT EDGE   (seen from outside)</text>
+<text x="69.5" y="132.6" font-size="7" text-anchor="middle" font-weight="bold">139</text>
+<text x="-6.0" y="59.3" font-size="7" text-anchor="middle" font-weight="bold" transform="rotate(-90 -6.0 59.3)">118.6</text>
+<text x="17.90" y="112.10" font-size="3.6" fill="#8e24aa">(14.5, 5)</text>
+<text x="17.90" y="3.50" font-size="3.6" fill="#8e24aa">(14.5, 113.6)</text>
+<text x="127.90" y="112.10" font-size="3.6" fill="#8e24aa">(124.5, 5)</text>
+<text x="127.90" y="3.50" font-size="3.6" fill="#8e24aa">(124.5, 113.6)</text>
+<text x="13.95" y="84.80" font-size="3.6" fill="#00838f">(10.2, 32.3)</text>
+<text x="13.95" y="30.80" font-size="3.6" fill="#00838f">(10.2, 86.3)</text>
+<text x="132.55" y="84.80" font-size="3.6" fill="#00838f">(128.8, 32.3)</text>
+<text x="132.55" y="30.80" font-size="3.6" fill="#00838f">(128.8, 86.3)</text>
+<rect x="-36.0" y="144.6" width="4.0" height="4.0" fill="none" stroke="#111" stroke-width="0.8"/>
+<text x="-30.0" y="148.6" font-size="4.0" fill="#111">01_OUTLINE_CUT_THRU</text>
+<rect x="21.6" y="144.6" width="4.0" height="4.0" fill="none" stroke="#c62828" stroke-width="0.8"/>
+<text x="27.6" y="148.6" font-size="4.0" fill="#c62828">02_INNER_CUT_THRU</text>
+<rect x="74.4" y="144.6" width="4.0" height="4.0" fill="none" stroke="#1565c0" stroke-width="0.8"/>
+<text x="80.4" y="148.6" font-size="4.0" fill="#1565c0">03_DRILL_D5_THRU</text>
+<rect x="-36.0" y="151.6" width="4.0" height="4.0" fill="none" stroke="#00838f" stroke-width="0.8"/>
+<text x="-30.0" y="155.6" font-size="4.0" fill="#00838f">04_DRILL_D4.5_THRU</text>
+<rect x="19.2" y="151.6" width="4.0" height="4.0" fill="none" stroke="#8e24aa" stroke-width="0.8"/>
+<text x="25.2" y="155.6" font-size="4.0" fill="#8e24aa">05_DRILL_D3.8_THRU_CSK7.5</text>
+<rect x="91.2" y="151.6" width="4.0" height="4.0" fill="none" stroke="#888" stroke-width="0.8"/>
+<text x="97.2" y="155.6" font-size="4.0" fill="#888">09_INFO_NOT_CUT</text>
+</svg>

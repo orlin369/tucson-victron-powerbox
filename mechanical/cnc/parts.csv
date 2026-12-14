@@ -1,0 +1,7 @@
+ID,Part,Qty,Length X mm,Width Y mm,Thickness mm,Material,Inner cuts,Holes,DXF
+P1,Base,1,429.8,220,20,MDF,0,8x 03_DRILL_D5_THRU,dxf/P1_base.dxf
+P2,Rear panel,1,429.8,381.9,20,MDF,0,6x 03_DRILL_D5_THRU,dxf/P2_rear_panel.dxf
+P3,"Divider (identical, both positions)",2,200,381.9,20,MDF,1,-,dxf/P3_divider_x2.dxf
+B1,Battery front stop (batten 20x20),1,205.2,20,20,MDF,0,2x 04_DRILL_D4.5_THRU,dxf/B1_battery_stop.dxf
+M1,MPPT plate,1,139,118.6,3,Aluminium,0,4x 05_DRILL_D3.8_THRU_CSK7.5; 4x 04_DRILL_D4.5_THRU,dxf/M1_mppt_plate_alu3.dxf
+M2,Orion plate,1,131.1,157.3,3,Aluminium,0,4x 05_DRILL_D3.8_THRU_CSK7.5; 4x 04_DRILL_D4.5_THRU,dxf/M2_orion_plate_alu3.dxf
