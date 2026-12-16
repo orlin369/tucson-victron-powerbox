@@ -17,11 +17,11 @@ These are the CNC files for the enclosure: 4 different MDF parts (5 pieces in al
 There are also:
 - `svg/`: a preview of every DXF, with hole coordinates. Open it in a browser.
 - `parts.csv`: the part list.
-- `make_cnc.py`: the script that generates all of the above. Run `python3 make_cnc.py`; it needs only the standard library.
+- `make_cnc.py`: the script that generates all of the above. Run `python3 make_cnc.py`; it needs the `ezdxf` package (`pip install ezdxf`).
 
-The DXF files are **R12 (AC1009)**, which almost every CAM program can open. In each file:
+The DXF files are **AutoCAD 2007 (AC1021)**, the version our CNC machine's software needs. Units are mm (`$INSUNITS` = 4). In each file:
 - the origin (0,0) is the lower-left corner of the part;
-- outlines and the divider slot are closed polylines;
+- outlines and the divider slot are closed polylines (LWPOLYLINE, arcs as bulges);
 - holes are circles.
 
 ## Layers = operations

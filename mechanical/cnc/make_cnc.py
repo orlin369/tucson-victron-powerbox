@@ -2,7 +2,7 @@
 """Generate the CNC files for the TUCSON power box enclosure.
 
 Output (next to this script):
-  dxf/*.dxf   one DXF per part + one nested MDF sheet; DXF R12 (AC1009), units mm,
+  dxf/*.dxf   one DXF per part + one nested MDF sheet; DXF AutoCAD 2007 (AC1021), units mm,
               origin = lower-left corner of the part, layers named by operation
   svg/*.svg   previews of the same geometry (open in any browser)
   parts.csv   part list for the shop
@@ -10,12 +10,15 @@ Output (next to this script):
 All dimensions come from ../Tucson.FCStd (38.0 L box, all wood 20 mm MDF).
 Model -> part coordinates are noted at each part. Re-run after a model change:
     python3 mechanical/cnc/make_cnc.py
-Needs only the Python standard library.
+Needs ezdxf (pip install ezdxf); everything else is the standard library.
 """
 import csv
 from xml.sax.saxutils import escape
 import math
 from pathlib import Path
+
+import ezdxf
+from ezdxf import bbox, units
 
 HERE = Path(__file__).resolve().parent
 DXF_DIR = HERE / "dxf"
@@ -160,62 +163,47 @@ m2.text(22, 70, "<- FRONT EDGE   (seen from outside)", 3.5)
 parts.append(m2)
 
 
-# ================================================================ DXF R12 writer
+# ================================================================ DXF 2007 writer
+DXF_VERSION = "R2007"  # AutoCAD 2007 (AC1021); the CNC software needs this version
+
+
 def dxf_doc(items):
     """items: list of (part, dx, dy, copy_label) placed parts + extra info lines/texts"""
-    out = []
-    a = out.append
-
-    def g(code, val):
-        a(f"{code}\n{val}")
-
-    def num(v):
-        return f"{v:.4f}"
-
-    g(0, "SECTION"); g(2, "HEADER")
-    g(9, "$ACADVER"); g(1, "AC1009")
-    g(9, "$INSBASE"); g(10, num(0)); g(20, num(0)); g(30, num(0))
-    g(9, "$MEASUREMENT"); g(70, 1)
-    g(0, "ENDSEC")
-    g(0, "SECTION"); g(2, "TABLES")
-    g(0, "TABLE"); g(2, "LTYPE"); g(70, 2)
-    g(0, "LTYPE"); g(2, "CONTINUOUS"); g(70, 0); g(3, "Solid line"); g(72, 65); g(73, 0); g(40, num(0))
-    g(0, "LTYPE"); g(2, "DASHED"); g(70, 0); g(3, "__ __ __"); g(72, 65); g(73, 2); g(40, num(6))
-    g(49, num(4)); g(49, num(-2))
-    g(0, "ENDTAB")
-    g(0, "TABLE"); g(2, "LAYER"); g(70, len(LAYERS))
+    doc = ezdxf.new(DXF_VERSION, setup=False, units=units.MM)
+    doc.header["$MEASUREMENT"] = 1  # metric
+    doc.header["$INSBASE"] = (0, 0, 0)
+    doc.linetypes.add("DASHED", pattern=[6.0, 4.0, -2.0], description="__ __ __")
     for name, col in LAYERS.items():
-        g(0, "LAYER"); g(2, name); g(70, 0); g(62, col); g(6, "CONTINUOUS")
-    g(0, "ENDTAB")
-    g(0, "ENDSEC")
-    g(0, "SECTION"); g(2, "ENTITIES")
+        doc.layers.add(name, color=col, linetype="CONTINUOUS")
+    msp = doc.modelspace()
+
+    def line(layer, ax, ay, bx, by, dashed):
+        attr = {"layer": layer}
+        if dashed:
+            attr["linetype"] = "DASHED"
+        msp.add_line((ax, ay), (bx, by), dxfattribs=attr)
+
     for part, dx, dy in items["parts"]:
         for layer, pts in part.polys:
-            g(0, "POLYLINE"); g(8, layer); g(66, 1); g(10, num(0)); g(20, num(0)); g(30, num(0)); g(70, 1)
-            for x, y, b in pts:
-                g(0, "VERTEX"); g(8, layer); g(10, num(x + dx)); g(20, num(y + dy)); g(30, num(0))
-                if b:
-                    g(42, num(b))
-            g(0, "SEQEND"); g(8, layer)
+            msp.add_lwpolyline([(x + dx, y + dy, b) for x, y, b in pts], format="xyb",
+                               close=True, dxfattribs={"layer": layer})
         for layer, x, y, d in part.circles:
-            g(0, "CIRCLE"); g(8, layer); g(10, num(x + dx)); g(20, num(y + dy)); g(30, num(0)); g(40, num(d / 2))
+            msp.add_circle((x + dx, y + dy), d / 2, dxfattribs={"layer": layer})
         for layer, x0, y0, x1, y1, dashed in part.lines:
-            g(0, "LINE"); g(8, layer)
-            if dashed:
-                g(6, "DASHED")
-            g(10, num(x0 + dx)); g(20, num(y0 + dy)); g(30, num(0))
-            g(11, num(x1 + dx)); g(21, num(y1 + dy)); g(31, num(0))
+            line(layer, x0 + dx, y0 + dy, x1 + dx, y1 + dy, dashed)
         for x, y, h, s in part.texts:
-            g(0, "TEXT"); g(8, L_INFO); g(10, num(x + dx)); g(20, num(y + dy)); g(30, num(0)); g(40, num(h)); g(1, s)
+            msp.add_text(s, height=h, dxfattribs={"layer": L_INFO, "insert": (x + dx, y + dy)})
     for x0, y0, x1, y1 in items.get("frame", []):
         for (ax, ay, bx, by) in ((x0, y0, x1, y0), (x1, y0, x1, y1), (x1, y1, x0, y1), (x0, y1, x0, y0)):
-            g(0, "LINE"); g(8, L_INFO); g(6, "DASHED")
-            g(10, num(ax)); g(20, num(ay)); g(30, num(0)); g(11, num(bx)); g(21, num(by)); g(31, num(0))
+            line(L_INFO, ax, ay, bx, by, True)
     for x, y, h, s in items.get("texts", []):
-        g(0, "TEXT"); g(8, L_INFO); g(10, num(x)); g(20, num(y)); g(30, num(0)); g(40, num(h)); g(1, s)
-    g(0, "ENDSEC")
-    g(0, "EOF")
-    return "\n".join(out) + "\n"
+        msp.add_text(s, height=h, dxfattribs={"layer": L_INFO, "insert": (x, y)})
+    ext = bbox.extents(msp, fast=True)  # so CAM software opens zoomed to the part
+    msp.dxf.extmin, msp.dxf.extmax = ext.extmin, ext.extmax
+    doc.header["$EXTMIN"], doc.header["$EXTMAX"] = ext.extmin, ext.extmax  # ezdxf skips a (0,0,0) msp value
+    msp.dxf.limmin, msp.dxf.limmax = ext.extmin.vec2, ext.extmax.vec2
+    doc.set_modelspace_vport(height=max(ext.size.y, ext.size.x / 1.6) * 1.1, center=ext.center.vec2)
+    return doc
 
 
 # ================================================================ SVG preview
@@ -310,7 +298,7 @@ def main():
     for p in parts:
         stem = files[p.pid]
         items = {"parts": [(p, 0.0, 0.0)]}
-        (DXF_DIR / f"{stem}.dxf").write_text(dxf_doc(items))
+        dxf_doc(items).saveas(DXF_DIR / f"{stem}.dxf")
         title = f"{p.pid}  {p.name}  |  {p.w:g} x {p.h:g} x {p.thk:g} mm {p.material}  |  qty {p.qty}  |  {REV}"
         (SVG_DIR / f"{stem}.svg").write_text(svg_doc(items, p.w, p.h, title))
 
@@ -325,7 +313,7 @@ def main():
     items = {"parts": place, "frame": [(0, 0, sw, sh)],
              "texts": [(G + 429.8 + G, G + REAR_H + G + 40, 7, f"TUCSON box - all MDF 20 mm parts, min. blank {sw} x {sh} mm"),
                        (G + 429.8 + G, G + REAR_H + G + 30, 5, "15 mm between parts; add tabs/onion skin; dashed frame = blank, not cut")]}
-    (DXF_DIR / "TUCSON_MDF20_nest.dxf").write_text(dxf_doc(items))
+    dxf_doc(items).saveas(DXF_DIR / "TUCSON_MDF20_nest.dxf")
     (SVG_DIR / "TUCSON_MDF20_nest.svg").write_text(
         svg_doc(items, sw, sh, f"Nested MDF 20 mm sheet  |  min. blank {sw} x {sh} mm  |  {REV}", dims=False))
 
