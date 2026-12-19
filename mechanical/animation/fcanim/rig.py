@@ -13,12 +13,26 @@ Group kinds (project configuration, dict per group):
                                         "angle": "p_a"}}                     rotation (deg)
   fade    {"objects": [...], "fade": "p_opacity"}       opacity 0..1 (appear / disappear)
   parent  optional "parent": "<move group>": the group also follows that translation
+Objects are names, or "Name[0-7,12]" for some of its solids (e.g. a compound of screws);
+solids of a split object that no group names stay in place (static proxy "Anim_<name>_rest").
 Parameters are absolute: 0 = as modelled.
 """
 import FreeCAD as App
 import Part
 
 SHEET = "AnimParams"
+
+
+def parse_spec(spec):
+    """'Name' -> (Name, None); 'Name[0-7,12]' -> (Name, [0..7, 12]): a subset of the solids."""
+    if "[" not in spec:
+        return spec, None
+    name, rng = spec[:-1].split("[", 1)
+    idx = []
+    for part in rng.split(","):
+        a, _, b = part.strip().partition("-")
+        idx += list(range(int(a), int(b) + 1)) if b else [int(a)]
+    return name, idx
 UNITS = {"mm": "mm", "deg": "deg", "": ""}
 
 
@@ -35,6 +49,7 @@ class Rig:
         self.hidden = []       # originals hidden by the rig
         self.sheet = None
         self.values = {}
+        self.volume = {}       # proxy name -> volume at build (rigid-body check)
 
     # ---------------------------------------------------------------- build
     def build(self):
@@ -45,29 +60,53 @@ class Rig:
             self.sheet.set(f"B{i}", self._cell(p.get("initial", 0.0), p.get("unit", "")))
             self.sheet.setAlias(f"B{i}", name)
             self.values[name] = p.get("initial", 0.0)
+        used = {}   # original name -> solid indices claimed by groups (subset specs)
         for gname, g in self.groups.items():
-            objs = [d.getObject(n) for n in g["objects"]]
-            missing = [n for n, o in zip(g["objects"], objs) if o is None]
-            if missing:
-                raise KeyError(f"group {gname}: objects not in the document: {missing}")
             self.proxies[gname] = []
-            for o in objs:
-                px = d.addObject("Part::Feature", f"Anim_{o.Name}")
-                px.Label = f"anim: {o.Label}"
-                # compound of the world-placed shape: proxy placement identity = as modelled
-                px.Shape = Part.makeCompound([o.Shape.copy()])
-                expr = self._placement_expr(g)
-                if expr:
-                    px.setExpression("Placement", expr)
-                self.proxies[gname].append(px)
-                self.orig[px.Name] = o
-                if self.gui:
-                    self._copy_view(o, px)
-                    if o.ViewObject.Visibility:
-                        o.ViewObject.Visibility = False
-                        self.hidden.append(o)
+            for spec in g["objects"]:
+                name, idx = parse_spec(spec)
+                o = d.getObject(name)
+                if o is None:
+                    raise KeyError(f"group {gname}: object not in the document: {name}")
+                if idx is None:
+                    shape, pname = o.Shape.copy(), f"Anim_{o.Name}"
+                else:
+                    solids = o.Shape.Solids
+                    bad = [i for i in idx if i >= len(solids)]
+                    if bad:
+                        raise IndexError(f"group {gname}: {name} has {len(solids)} solids, not {bad}")
+                    shape, pname = Part.makeCompound([solids[i].copy() for i in idx]), f"Anim_{o.Name}_{gname}"
+                    used.setdefault(o.Name, set()).update(idx)
+                self._proxy(o, shape, pname, self._placement_expr(g), gname)
+        # solids of a subset-split object that no group claimed stay where they are
+        for name, idx in used.items():
+            o = d.getObject(name)
+            rest = [s.copy() for i, s in enumerate(o.Shape.Solids) if i not in idx]
+            if rest:
+                self.proxies.setdefault("_static", [])
+                self._proxy(o, Part.makeCompound(rest), f"Anim_{name}_rest", None, "_static")
+        if "_static" in self.proxies:
+            self.groups.setdefault("_static", {"objects": []})
         d.recompute()
         return self
+
+    def _proxy(self, o, shape, pname, expr, gname):
+        d = self.doc
+        px = d.addObject("Part::Feature", pname)
+        px.Label = f"anim: {o.Label}"
+        # compound of the world-placed shape: proxy placement identity = as modelled
+        px.Shape = Part.makeCompound([shape])   # always wrap: keeps any placement of the source shape
+        if expr:
+            px.setExpression("Placement", expr)
+        self.proxies[gname].append(px)
+        self.orig[px.Name] = o
+        self.volume[px.Name] = px.Shape.Volume
+        if self.gui:
+            self._copy_view(o, px)
+            if o.ViewObject.Visibility:
+                o.ViewObject.Visibility = False
+                self.hidden.append(o)
+        return px
 
     def _cell(self, v, unit):
         u = UNITS.get(unit, unit)
@@ -168,7 +207,7 @@ class Rig:
                 ang = pl.Rotation.Angle
                 okax = ang < 1e-9 or abs(abs(ax.dot(u)) - 1) < 1e-6
                 out.append((f"{gname}: rotation axis", okax, f"axis {tuple(round(c, 4) for c in ax)}"))
-            vols = [abs(px.Shape.Volume - self.orig[px.Name].Shape.Volume) for px in lst]
+            vols = [abs(px.Shape.Volume - self.volume[px.Name]) for px in lst]
             out.append((f"{gname}: rigid (volumes kept)", max(vols) < 1e-3, f"max dV {max(vols):.2e} mm3"))
             if len({px.Placement.toMatrix().A for px in lst}) > 1:
                 out.append((f"{gname}: one placement for the group", False, "proxies disagree"))

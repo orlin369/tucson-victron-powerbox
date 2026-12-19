@@ -1,13 +1,15 @@
 # Mechanical animations
 
-Animated GIFs of the power box, rendered from the real geometry in [../Tucson.FCStd](../Tucson.FCStd) with FreeCAD's own 3D view. One command checks every motion for collisions, renders the frames and encodes the GIFs. The output goes to [../renders/animations/](../renders/animations/), and the check results to [collision_report.md](collision_report.md).
+Animated GIFs of the power box, rendered from the real geometry in [../Tucson.FCStd](../Tucson.FCStd) with FreeCAD's own 3D view. One command checks every motion for collisions, renders the frames and encodes the GIFs. The output goes to [../images/animations/](../images/animations/), and the check results to [collision_report.md](collision_report.md).
 
 | GIF | Shows |
 |---|---|
-| [powerbox_cycle.gif](../renders/animations/powerbox_cycle.gif) | The complete cycle. The battery slides in over batten B1 and drops 22 mm, and the strap is fitted. F1–F5 switch on in commissioning order, then shut down in reverse. The strap comes off and the battery comes out. |
-| [battery_install.gif](../renders/animations/battery_install.gif) | Battery installation close up. The inverter side is see-through. The caption shows the live clearance over B1 and under the MCBs/K1/S1. |
-| [mcb_switching.gif](../renders/animations/mcb_switching.gif) | The DIN rail: F1–F5 toggles on their pivot axis, switch-on order and shutdown, angles in the caption. |
-| [boot_loading.gif](../renders/animations/boot_loading.gif) | The box going into the Tucson NX4 boot: through the tailgate, set down, pushed against the left wheel arch, slid back to the backrest, then unloaded. |
+| [box_assembly.gif](../images/animations/box_assembly.gif) | How to build the wooden box, in build order. It starts with the exploded view: base P1, rear panel P2, two dividers P3 and the battery stop B1, with 14 Confirmat 7x50 and 2 screws 4x35. Then each part and each screw group moves into place. The MDF is see-through so the screws stay visible, and the part being fitted is shown in orange. Ten numbered steps, then back to the exploded view. |
+| [equipment_install.gif](../images/animations/equipment_install.gif) | Fitting the equipment into the finished box, in fitting order: fittings, busbars W2/W3, smallBMS NG, aluminium plates, MPPT, Orion XS, inverter, DIN rail, S1, F1–F5 and K1, comb busbar W1, then the battery and strap. The part being fitted is shown in orange; each caption names the screws. Then everything comes out again, in two waves. |
+| [powerbox_cycle.gif](../images/animations/powerbox_cycle.gif) | The complete cycle. The battery slides in over batten B1 and drops 22 mm, and the strap is fitted. F1–F5 switch on in commissioning order, then shut down in reverse. The strap comes off and the battery comes out. |
+| [battery_install.gif](../images/animations/battery_install.gif) | Battery installation close up. The inverter side is see-through. The caption shows the live clearance over B1 and under the MCBs/K1/S1. |
+| [mcb_switching.gif](../images/animations/mcb_switching.gif) | The DIN rail: F1–F5 toggles on their pivot axis, switch-on order and shutdown, angles in the caption. |
+| [boot_loading.gif](../images/animations/boot_loading.gif) | The box going into the Tucson NX4 boot: through the tailgate, set down, pushed against the left wheel arch, slid back to the backrest, then unloaded. |
 
 ## What moves, and why these motions
 
@@ -18,9 +20,11 @@ The box is a fixed enclosure: no hinges, slides or springs. The only moving part
 | Battery in/out | `battery_dy` (depth), `battery_dz` (lift) | −230…0 mm, 0…22 mm | The battery sits behind the 20 mm batten B1 (top z = 40), 4 mm from each divider. So the only way in is 2 mm above B1, back to y = 34, then down 22 mm. On the way, the MCBs (from z = 296.9) leave about 20 mm above the lid. |
 | Hold-down strap | `strap` (opacity) | 0…1 | The strap wraps the battery, so it can't be on while the battery moves. It is faded in and out, not moved. |
 | MCB toggles F1–F5 | `f1_angle` … `f5_angle` | −25° (OFF) … +25° (ON) | Each handle rotates about an axis along X through z = 352.4, the handle centre on the 129.5 mm front face. |
+| Box assembly (wood) | `rear_z`, `d1_y`, `d2_y`, `b1_z`; screw groups `s_rear`, `s_d1_base`, `s_d2_base`, `s_d1_rear`, `s_d2_rear`, `s_b1` | 0…230 mm (P2 up), −270…0 mm (dividers in from the front), 0…170 mm (B1 up), screws 0…1 × 70 mm out along their own axis | The base stays put. Every part moves along the only direction it can be fitted from: P2 down onto the back edge, the dividers in from the front against P2, B1 down between the dividers. Each screw group is a subset of one screw object (`MtBoxScrews[0-7]` and so on), driven out 70 mm along its axis. |
+| Equipment onto the box | `bus_z`, `bms_y`, `plates_x`, `mppt_x`, `orion_x`, `inv_x`, `rail_y`, `s1_y`, `gear_y`, `w1_z`; `fittings` (opacity); battery and strap as above | 90…260 mm out along the normal of the mounting face | Each device moves along the normal of the face it is screwed to, with its screws. The model has no mounting holes: the devices are solid and the screws sit in them, so a screw driven on its own would cut through its device. The screw tips enter the wood as the device arrives, and stay within the as-modelled overlap. The order keeps every path clear: the smallBMS goes in before the MPPT and Orion, the busbars before both. On the way out, the side devices leave before the smallBMS and the busbars. |
 | Box into the boot | `box_x`, `box_y`, `box_z` | 0…20, −850…0, 0…30 mm | The tailgate opening starts at x = 7.5 mm but the box sits at x = 0 against the arch. So it goes in 20 mm to the right, 30 mm above the sill, then is set down, pushed left and slid back. |
 
-All parameters are absolute; 0 means as modelled. The cycle and the battery animation start with the battery out and the MCBs OFF. The MCB animation starts with the battery in and the MCBs OFF. The boot animation starts with the box behind the car. Every animation ends where it started, so the GIFs loop seamlessly; the run checks this.
+All parameters are absolute; 0 means as modelled. The box assembly starts and ends exploded; the equipment animation starts and ends with the empty box. The cycle and the battery animation start with the battery out and the MCBs OFF. The MCB animation starts with the battery in and the MCBs OFF. The boot animation starts with the box behind the car. Every animation ends where it started, so the GIFs loop seamlessly; the run checks this.
 
 **Assumptions** (not in the model, so marked `ASSUMPTION` in [tucson_config.py](tucson_config.py)):
 - The toggle pivot is 6 mm behind the MCB front face (y = 135.5). The swing is ±25°, with ON = lever up (as on the Acti9).
@@ -40,7 +44,7 @@ All parameters are absolute; 0 means as modelled. The cycle and the battery anim
 Run these from the repository root:
 
 ```bash
-python3 mechanical/animation/make_animations.py                      # check + render + GIFs, all four
+python3 mechanical/animation/make_animations.py                      # check + render + GIFs, all six
 python3 mechanical/animation/make_animations.py --only mcb_switching # just one
 python3 mechanical/animation/make_animations.py check                # collision/limit checks only, no images
 python3 mechanical/animation/make_animations.py render --work-dir /some/dir   # frames + meta.json, kept
@@ -112,12 +116,15 @@ fcanim/              generic, reusable in other FreeCAD projects:
 - **New motion:** add parameters to `PARAMS` with their limits. Then add a group to a groups function: `move` (x/y/z parameters), `rotate` (axis, pivot, angle parameter), `fade` (opacity), optionally with a `parent` move group to follow. Use object names from the model.
 - **New animation:** add an entry to `ANIMATIONS` with:
   - `title`, `groups`, `initial`, `steps` and `view.direction` (from the target toward the camera, in model axes);
-  - optionally `frame` (the objects that set the framing), `style` (overrides, e.g. transparency), `hide`, `measures`, `obstacles` and `every` (collision-check frame step).
+  - optionally `frame` (the objects that set the framing), `style` (overrides, e.g. transparency), `hide`, `measures`, `obstacles` and `every` (collision-check frame step);
+  - optionally `show_only` (object name patterns: everything else is hidden), `highlight` (a colour for the groups the current step moves; a step with `highlight=False` is not coloured) and `initial_description` (the caption of frame 0).
+- **Part of an object:** a group's object can be `Name[0-7,12]`. That moves only those solids of the object (in `Shape.Solids` order); the rest stay in place as an obstacle. This is how single screws of one screw array move.
 - **Another project:** copy `fcanim/` and write a config like `tucson_config.py`. `fc_job.py` and `make_animations.py` only need the config path, the document, `PARAMS`, `PALETTE`, `ANIMATIONS`, `EXCLUDE` and `ALLOW`.
 
 ## Known limitations
 
 - **Discrete collision checks.** Only rendered or checked frames are tested. A part moving more than its own thickness between two frames could pass through something unseen. Here the fastest motion is the boot loading, at about 30 mm per frame. That is far thinner than any part it could hit; key positions are always checked, and the boot obstacles are 10–20 mm walls. Use a smaller `every` or more frames for thinner parts.
+- **Assembly order is shown, not checked.** The collision check proves that each part can move into place along its path. It doesn't check that a clamp or a drill fits, or that the glue is applied in time. Pilot holes, clamping and glue are in the captions only.
 - **Rigid-body motion only.** The strap doesn't wrap and unwrap; it fades. Cables are not modelled.
 - **Approximate boot.** The boot model comes from the `BootParams` sheet. Measure the car and correct the sheet before trusting the boot clearances.
 - **Lighting.** FreeCAD's headlight brightens the toggle top faces when they tilt up. That is lighting, not a colour change.

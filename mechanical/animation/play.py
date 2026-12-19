@@ -48,14 +48,20 @@ def play(name, speed=1.0, loops=1, fps=None, config=None):
     styler = camera.Styler(doc)
     styler.apply(cfg.PALETTE, rig, conf.get("style", []))
     styler.hide(conf.get("hide", []))
+    if conf.get("show_only"):
+        styler.show_only(conf["show_only"], rig)
     rig.freeze_transparency()
-    tl = Timeline(initial, conf["steps"], speed=speed)
+    tl = Timeline(initial, conf["steps"], speed=speed,
+                  initial_description=conf.get("initial_description", "Initial position"))
+    highlight = camera.Highlighter(rig, tl.steps, conf["highlight"]) if conf.get("highlight") else None
     view = Gui.ActiveDocument.ActiveView
     view.setCameraType("Orthographic")
     view.viewIsometric()
     view.fitAll()
 
     def status(f):
+        if highlight:
+            highlight(f)
         mw = Gui.getMainWindow()
         mw.statusBar().showMessage(f"{name}  frame {f.index}: {f.description}")
 

@@ -105,9 +105,13 @@ def run_animation(cfg, name, mode, speed):
     styler = camera.Styler(doc)
     styler.apply(cfg.PALETTE, rig, conf.get("style", []))
     styler.hide(conf.get("hide", []))
+    if conf.get("show_only"):
+        styler.show_only(conf["show_only"], rig)
     rig.freeze_transparency()
     log.info('%s: styled', name)
-    tl = Timeline(initial, conf["steps"], speed=speed)
+    tl = Timeline(initial, conf["steps"], speed=speed,
+                  initial_description=conf.get("initial_description", "Initial position"))
+    highlight = camera.Highlighter(rig, tl.steps, conf["highlight"]) if conf.get("highlight") else None
 
     def check(what, ok, detail=""):
         res["checks"].append({"check": what, "ok": bool(ok), "detail": detail})
@@ -156,7 +160,8 @@ def run_animation(cfg, name, mode, speed):
         spec = camera.fit(pts, conf["view"]["direction"], conf["view"].get("up", (0, 0, 1)),
                           margin=conf.get("margin", 0.05))
         meta = render(rig, tl, view, os.path.join(WORK, name), spec, measure, name,
-                      extra={"title": conf["title"], "fps": cfg.FPS}, check=collide)
+                      extra={"title": conf["title"], "fps": cfg.FPS}, check=collide,
+                      before=highlight)
         res["frames"] = len(meta["frames"])
         res["size"] = [spec["width_px"], spec["height_px"]]
         # caption sync: every frame's metadata matches its timeline frame

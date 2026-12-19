@@ -55,17 +55,25 @@ Additional boot-fit views: [from tailgate](mechanical/renders/views/boot-fit-fro
 
 Loading the box through the tailgate (collision-checked against the approximate boot model):
 
-![Loading the box into the Tucson boot](mechanical/renders/animations/boot_loading.gif)
+![Loading the box into the Tucson boot](mechanical/images/animations/boot_loading.gif)
 
 ---
 
 ## Mechanical Animations
 
+How to build the wooden box: 20 mm MDF, glue and Confirmat 7x50 screws, in build order. The part being fitted is shown in orange.
+
+![Building the wooden box](mechanical/images/animations/box_assembly.gif)
+
+Then the equipment goes onto the finished box: busbars, smallBMS NG, MPPT, Orion XS, inverter, DIN rail with S1, F1–F5 and K1, and finally the battery.
+
+![Fitting the equipment](mechanical/images/animations/equipment_install.gif)
+
 These GIFs are rendered from [Tucson.FCStd](mechanical/Tucson.FCStd) by [mechanical/animation/](mechanical/animation/). Every frame is collision-checked; the results are in [collision_report.md](mechanical/animation/collision_report.md). The full cycle: battery in over the front batten B1, strap fitted, F1–F5 switched on in commissioning order, shutdown, battery out.
 
-![Power box cycle](mechanical/renders/animations/powerbox_cycle.gif)
+![Power box cycle](mechanical/images/animations/powerbox_cycle.gif)
 
-Close-ups: [battery installation](mechanical/renders/animations/battery_install.gif) (with live clearances), [DIN rail switching](mechanical/renders/animations/mcb_switching.gif). To regenerate them, run `python3 mechanical/animation/make_animations.py`. It needs FreeCAD 1.1+ and Pillow; see [mechanical/animation/README.md](mechanical/animation/README.md).
+Close-ups: [battery installation](mechanical/images/animations/battery_install.gif) (with live clearances), [DIN rail switching](mechanical/images/animations/mcb_switching.gif). To regenerate them (all six), run `python3 mechanical/animation/make_animations.py`. It needs FreeCAD 1.1+ and Pillow; see [mechanical/animation/README.md](mechanical/animation/README.md).
 
 ---
 

@@ -27,6 +27,11 @@ def _match(name, label, patterns):
     return any(fnmatch.fnmatchcase(name, p) or fnmatch.fnmatchcase(label, p) for p in patterns)
 
 
+def cell(text):
+    """Text for a Markdown table cell (model labels use '|' as a separator)."""
+    return " ".join(str(text).replace("|", "/").split())
+
+
 class Hit:
     def __init__(self, frame, desc, values, a, b, volume, kind, note=""):
         self.frame, self.desc, self.values = frame, desc, values
@@ -55,9 +60,13 @@ class CollisionChecker:
                 continue
             if hasattr(o, "Shape") and not o.Shape.isNull() and o.Shape.Volume > 0:
                 self.fixed.append(o)
+        # solids of split objects that stay in place are obstacles too
+        self.fixed += [px for px in rig.proxies.get("_static", [])
+                       if not _match(rig.orig[px.Name].Name, rig.orig[px.Name].Label, self.exclude)]
         self.baseline = {}
         self.hits, self.contacts, self.checked = [], {}, []
         self.pair_tests = 0
+        self.label = {}   # live object name -> label of the model object
         self.seconds = 0.0
 
     # ---------------------------------------------------------------- pairs
@@ -69,6 +78,12 @@ class CollisionChecker:
             for pb, gb, ob in mv[i + 1:]:
                 if gb != ga:
                     yield pa, oa, pb, ob
+
+    def _lab(self, live, model):
+        """Model label; a proxy of some solids of an object also names its group."""
+        if live.Name.startswith("Anim_") and live.Name != f"Anim_{model.Name}":
+            return f"{model.Label} [{live.Name[len('Anim_') + len(model.Name) + 1:]}]"
+        return model.Label
 
     def _allowed(self, oa, ob):
         for pa, pb, why in self.allow:
@@ -95,7 +110,8 @@ class CollisionChecker:
         for pa, oa, pb, ob in self._pairs():
             v = self._overlap(pa.Shape, pb.Shape)
             if v is not None and v > self.volume_tol:
-                self.baseline[(oa.Name, ob.Name)] = v
+                self.baseline[(pa.Name, pb.Name)] = v
+                self.label[pa.Name], self.label[pb.Name] = self._lab(pa, oa), self._lab(pb, ob)
 
     # ---------------------------------------------------------------- frames
     def check(self, frame):
@@ -106,7 +122,8 @@ class CollisionChecker:
             v = self._overlap(pa.Shape, pb.Shape)
             if v is None:
                 continue
-            key = (oa.Name, ob.Name)
+            key = (pa.Name, pb.Name)   # live objects: a split original has several proxies
+            self.label[pa.Name], self.label[pb.Name] = self._lab(pa, oa), self._lab(pb, ob)
             if v <= self.volume_tol:
                 try:
                     dist = pa.Shape.distToShape(pb.Shape)[0]
@@ -122,8 +139,10 @@ class CollisionChecker:
                 continue
             why = self._allowed(oa, ob)
             kind = "allowed" if why else ("grows" if base else "COLLISION")
-            self.hits.append(Hit(frame.index, frame.description, dict(frame.values), oa, ob, v, kind,
-                                 why or (f"as-modelled overlap {base:.1f} mm3" if base else "")))
+            hit = Hit(frame.index, frame.description, dict(frame.values), oa, ob, v, kind,
+                      why or (f"as-modelled overlap {base:.1f} mm3" if base else ""))
+            hit.la, hit.lb = self.label[pa.Name], self.label[pb.Name]
+            self.hits.append(hit)
         self.seconds += time.time() - t0
 
     def collisions(self):
@@ -145,7 +164,7 @@ class CollisionChecker:
             L += ["| Frame | Operation | Parameters | Part A | Part B | Volume mm³ | Kind |",
                   "|---:|---|---|---|---|---:|---|"]
             for h in bad[:60]:
-                L.append(f"| {h.frame} | {h.desc} | {fmt_values(h.values)} | {h.a.Label} | {h.b.Label} | "
+                L.append(f"| {h.frame} | {cell(h.desc)} | {fmt_values(h.values)} | {cell(h.la)} | {cell(h.lb)} | "
                          f"{h.volume:.1f} | {h.kind} {h.note} |")
             if len(bad) > 60:
                 L.append(f"| … | {len(bad) - 60} more | | | | | |")
@@ -153,26 +172,27 @@ class CollisionChecker:
         allowed = {}
         for h in self.hits:
             if h.kind == "allowed":
-                k = (h.a.Label, h.b.Label, h.note)
+                k = (h.la, h.lb, h.note)
                 a = allowed.setdefault(k, [h.frame, h.frame, 0.0])
                 a[1], a[2] = h.frame, max(a[2], h.volume)
         if allowed:
             L += ["Allowed overlaps (intentional, see configuration):", "",
                   "| Part A | Part B | Frames | Max volume mm³ | Reason |", "|---|---|---|---:|---|"]
             for (a, b, why), (f0, f1, v) in allowed.items():
-                L.append(f"| {a} | {b} | {f0}–{f1} | {v:.1f} | {why} |")
+                L.append(f"| {cell(a)} | {cell(b)} | {f0}–{f1} | {v:.1f} | {cell(why)} |")
             L.append("")
         if self.contacts:
             L += ["Contacts (faces touch, zero volume):", "", "| Part A | Part B | Frames |", "|---|---|---|"]
-            lab = {o.Name: o.Label for o in self.doc.Objects}
             for (a, b), (f0, f1, n) in sorted(self.contacts.items(), key=lambda kv: kv[1][0]):
-                L.append(f"| {lab.get(a, a)} | {lab.get(b, b)} | {f0}–{f1} ({n} checked) |")
+                L.append(f"| {cell(self.label.get(a, a))} | {cell(self.label.get(b, b))} | {f0}–{f1} ({n} checked) |")
             L.append("")
         if self.baseline:
-            lab = {o.Name: o.Label for o in self.doc.Objects}
+            lab = dict(self.label)
+            for o in self.doc.Objects:
+                lab.setdefault(o.Name, o.Label)
             L += ["As-modelled overlaps of moving parts (part of the CAD model, not counted unless they grow):", "",
                   "| Part A | Part B | Volume mm³ |", "|---|---|---:|"]
             for (a, b), v in sorted(self.baseline.items()):
-                L.append(f"| {lab.get(a, a)} | {lab.get(b, b)} | {v:.1f} |")
+                L.append(f"| {cell(lab.get(a, a))} | {cell(lab.get(b, b))} | {v:.1f} |")
             L.append("")
         return "\n".join(L)

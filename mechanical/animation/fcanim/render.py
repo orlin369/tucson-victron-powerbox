@@ -35,8 +35,9 @@ def group_motion(rig):
 
 
 def render(rig, timeline, view, out_dir, cam_spec, measure=None, name="animation", extra=None,
-           background="White", check=None):
-    """measure(rig) -> list of measure dicts; check(frame) -> called after each frame is set."""
+           background="White", check=None, before=None):
+    """measure(rig) -> list of measure dicts; before(frame) -> called before each image is saved
+    (e.g. a Highlighter); check(frame) -> called after it."""
     out = Path(out_dir)
     out.mkdir(parents=True, exist_ok=True)
     w, h = cam_spec["width_px"], cam_spec["height_px"]
@@ -48,6 +49,8 @@ def render(rig, timeline, view, out_dir, cam_spec, measure=None, name="animation
         if cam.camera_state(view) != ref:   # nothing may move the camera; re-apply if it did
             log.warning("camera changed at frame %d; re-applied", f.index)
             cam.apply_camera(view, cam_spec)
+        if before:
+            before(f)
         fn = f"frame_{f.index:05d}.png"
         view.saveImage(str(out / fn), w, h, background)
         if check:

@@ -25,6 +25,7 @@ class Step:
     frames: int = 12                               # frames for the move (0 = jump)
     pause: int = 0                                 # extra hold, in frames, after the move
     key: bool = False                              # important position: always collision-checked
+    highlight: bool = True                         # a Highlighter may colour the parts it moves
 
 
 @dataclass
@@ -42,8 +43,9 @@ class Frame:
 class Timeline:
     """Expand a step list into frames with absolute parameter values."""
 
-    def __init__(self, initial, steps, speed=1.0):
+    def __init__(self, initial, steps, speed=1.0, initial_description="Initial position"):
         self.initial = dict(initial)
+        self.initial_description = initial_description
         self.steps = [s if isinstance(s, Step) else Step(**s) for s in steps]
         self.speed = speed
         unknown = {k for s in self.steps for k in s.targets} - set(self.initial)
@@ -59,7 +61,7 @@ class Timeline:
         Step with frames=n gives n frames at t = 1/n .. 1 (the start was the previous frame)."""
         cur = dict(self.initial)
         idx = 0
-        yield Frame(0, -1, "Initial position", 0.0, 0.0, dict(cur))
+        yield Frame(0, -1, self.initial_description, 0.0, 0.0, dict(cur))
         for si, s in enumerate(self.steps):
             start = dict(cur)
             n = self._n(s.frames)
@@ -81,7 +83,7 @@ class Timeline:
 
     def keyframes(self):
         """The state after every step: the positions that matter (for checks)."""
-        out = [("Initial position", dict(self.initial))]
+        out = [(self.initial_description, dict(self.initial))]
         cur = dict(self.initial)
         for s in self.steps:
             cur.update(s.targets)

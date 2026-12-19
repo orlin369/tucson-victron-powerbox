@@ -83,6 +83,17 @@ class Styler:
                 self._save(o)
                 vo.Visibility = False
 
+    def show_only(self, patterns, rig=None):
+        """Hide every part view whose model object (a proxy's original) matches no pattern."""
+        for o in self.doc.Objects:
+            vo = getattr(o, "ViewObject", None)
+            if vo is None or "ShapeAppearance" not in vo.PropertiesList or not vo.Visibility:
+                continue
+            model = rig.orig[o.Name] if rig and o.Name in rig.orig else o
+            if not _match(model, patterns):
+                self._save(o)
+                vo.Visibility = False
+
     def restore(self):
         for name, props in self.saved.items():
             o = self.doc.getObject(name)
@@ -203,3 +214,40 @@ def prepare_view(view, background="White"):
     for k in ("ShowNaviCube", "ShowFPS", "CornerCoordSystem"):
         p.SetBool(k, False)
     Gui.Selection.clearSelection()
+
+
+class Highlighter:
+    """Colour the groups that move in the current step (e.g. the part being fitted).
+
+    The styled look of every proxy is saved once; each frame, proxies of active groups get
+    `color`, the others get their styled look back. Frame 0 (step -1) highlights nothing."""
+
+    def __init__(self, rig, steps, color="#e07b39", skip=()):
+        self.rig, self.color, self.skip = rig, hex_rgb(color), set(skip)
+        self.by_param = {}
+        for g, conf in rig.groups.items():
+            ps = list(conf.get("move", {}).values()) + [conf.get("rotate", {}).get("angle"), conf.get("fade")]
+            for p in filter(None, ps):
+                self.by_param.setdefault(p, set()).add(g)
+        self.steps = steps
+        self.look = {px.Name: (px.ViewObject.ShapeAppearance, px.ViewObject.Transparency)
+                     for lst in rig.proxies.values() for px in lst}
+        self.current = None
+
+    def __call__(self, frame):
+        active = set()
+        if frame.step >= 0 and getattr(self.steps[frame.step], "highlight", True):
+            for p in self.steps[frame.step].targets:
+                active |= self.by_param.get(p, set())
+        active -= self.skip
+        if active == self.current:
+            return
+        self.current = active
+        for g, lst in self.rig.proxies.items():
+            for px in lst:
+                app, tr = self.look[px.Name]
+                if g in active:
+                    px.ViewObject.ShapeColor = self.color
+                else:
+                    px.ViewObject.ShapeAppearance = app
+                px.ViewObject.Transparency = tr
