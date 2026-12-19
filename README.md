@@ -53,6 +53,20 @@ Isometric views of the 38 L box (`429.8 × 220.0 × 401.9 mm`) placed in the Hyu
 
 Additional boot-fit views: [from tailgate](mechanical/renders/views/boot-fit-from-tailgate.png), [side profile](mechanical/renders/views/boot-fit-side.png), [top plan](mechanical/renders/views/boot-fit-top.png), [overview render](mechanical/renders/views/boot-fit-iso-tailgate-left.png).
 
+Loading the box through the tailgate (collision-checked against the approximate boot model):
+
+![Loading the box into the Tucson boot](mechanical/renders/animations/boot_loading.gif)
+
+---
+
+## Mechanical Animations
+
+These GIFs are rendered from [Tucson.FCStd](mechanical/Tucson.FCStd) by [mechanical/animation/](mechanical/animation/). Every frame is collision-checked; the results are in [collision_report.md](mechanical/animation/collision_report.md). The full cycle: battery in over the front batten B1, strap fitted, F1–F5 switched on in commissioning order, shutdown, battery out.
+
+![Power box cycle](mechanical/renders/animations/powerbox_cycle.gif)
+
+Close-ups: [battery installation](mechanical/renders/animations/battery_install.gif) (with live clearances), [DIN rail switching](mechanical/renders/animations/mcb_switching.gif). To regenerate them, run `python3 mechanical/animation/make_animations.py`. It needs FreeCAD 1.1+ and Pillow; see [mechanical/animation/README.md](mechanical/animation/README.md).
+
 ---
 
 ## Electrical Schematics
