@@ -33,7 +33,7 @@ All parameters are absolute; 0 means as modelled. The box assembly starts and en
 - The model has no recess for the toggle, so the lever base overlaps the MCB body when tilted. This overlap is allowed by name in the configuration and listed in the report.
 - S1's knob is not modelled, so S1 is mentioned in the captions but doesn't move.
 - The boot is the approximate model from the `BootParams` sheet, not a scan of the car.
-- **Wiring:** the devices are plain blocks, so every terminal point is assumed: battery M8 terminals and BMS cords on the lid at the rear, S1 studs and the F1–F5 feeds on their bottom faces, the K1 socket terminals on its bottom face, inverter terminals on top (DC end up), Orion, MPPT and smallBMS terminals on their bottom faces (the smallBMS cords on top), and the W2/W3 cable ends at the clamp screws. Lugs, ferrules and bend radii are not modelled. Wire 3 (F1 to W1) is the comb busbar itself.
+- **Wiring:** the devices are plain blocks, so every terminal point is assumed: battery M8 terminals and BMS cords on the lid at the front edge (the main README puts the terminal edge to the front), S1 studs and the F1–F5 feeds on their bottom faces, the K1 socket terminals on its bottom face, inverter terminals on top (DC end up), Orion, MPPT and smallBMS terminals on their bottom faces (the smallBMS cords on top), and the W2/W3 cable ends at the clamp screws. Lugs, ferrules and bend radii are not modelled. Wire 3 (F1 to W1) is the comb busbar itself.
 - The MCB switch-on order is F1 (feeds the comb busbar), F2 AUX, F3 inverter, F5 MPPT, F4 Orion. This follows schematic folio 2 and the commissioning stages in the main README.
 
 ## Requirements

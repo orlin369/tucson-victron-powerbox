@@ -18,20 +18,20 @@
 
 Preview renders of the current and earlier layouts are in [mechanical/renders/](mechanical/renders/); earlier FreeCAD versions live in the git history. [mechanical/renders/views/](mechanical/renders/views/) holds the current layout from all sides (four isometric corners, front, back, left, right, top) and two views with the cooling clearances drawn as translucent boxes; [overview.png](mechanical/renders/views/overview.png) shows them all on one sheet. Workshop cutting & CNC drawings for the wood panels and aluminium plates are in [mechanical/tucson_cut_list.pdf](mechanical/tucson_cut_list.pdf); ready-to-cut DXF files (per part + nested MDF sheet) are in [mechanical/cnc/](mechanical/cnc/).
 
-1. **Inverter compartment** — inverter in vertical wall mounting (manual option 3, fan end down) on the outer face of Divider 1, directly beside the battery, its top 6 mm below the divider edge. The smallBMS lies flat on the base under it (long side front to back, LEDs up). Vented ends point up and down; the closed long side faces the battery. Check on the unit which end carries the fan: that end goes down. The model shows the DC end up.
-2. **Battery compartment** — battery held between Divider 1, Divider 2 and the rear panel; terminal edge to the front. The ON/OFF switch sits on the inner face of the rear panel over the rear half of the battery lid, 10 mm above the terminals, knob to the front; it needs a terminal cover in front of the knob.
-3. **Right compartment** — MPPT and Orion XS stacked on the outer face of Divider 2 (aluminium plates), both terminals down: MPPT at the bottom, Battery → Layout → Mppt Cable Gap above the base; Orion XS on top, its top 5 mm below the divider edge (its plate runs flush to the edge). The MPPT and Orion XS never run at the same time, so the space between them is shared.
+1. **Inverter compartment** — inverter in vertical wall mounting (manual option 3, fan end down) on the outer face of Divider 1, directly beside the battery, its top 64.5 mm below the divider edge and its bottom 60 mm above the base. Vented ends point up and down; the closed long side faces the battery. Check on the unit which end carries the fan: that end goes down. The model shows the DC end up.
+2. **Battery compartment** — battery held between Divider 1, Divider 2 and the rear panel; terminal edge to the front. The ON/OFF switch sits on the inner face of the rear panel over the rear half of the battery lid, its underside 62.7 mm above the lid, knob to the front; it needs a terminal cover in front of the knob.
+3. **Right compartment** — MPPT and Orion XS stacked on the outer face of Divider 2 (aluminium plates), both terminals down: MPPT at the bottom, Battery → Layout → Mppt Cable Gap above the base; Orion XS on top, its top 35 mm below the divider edge (its plate 25 mm). The MPPT and Orion XS never run at the same time, so the space between them is shared. The smallBMS NG stands upright on the inner face of the rear panel at the back of the compartment, beside the Orion XS, above the W2/W3 busbars on the base.
 
-**Height.** Battery → Layout → Total Height (371.9 mm, 80 % of the previous 464.9 mm) sets the top of both dividers and the rear panel; the inverter and Orion XS hang from that edge. Battery → Layout also holds Gap (102 mm, still used to keep the Orion XS clear of Divider 1 in plan views) and Board Thickness; the battery position carries the inverter height (84.3 mm) and the 8 mm base overhang as constants. The base runs on to make the right compartment as wide as the left, and the rear panel follows the base.
+**Height.** Battery → Layout → Total Height (401.9 mm, 13.5 % less than the earlier 464.9 mm) sets the top of both dividers and the rear panel; the inverter and Orion XS hang from that edge. Battery → Layout also holds Gap (102 mm, still used to keep the Orion XS clear of Divider 1 in plan views) and Board Thickness; the battery position carries the inverter height (84.3 mm) and the 8 mm base overhang as constants. The base runs on to make the right compartment as wide as the left, and the rear panel follows the base.
 
-**Accepted deviations from the Victron 10 cm clearances** (chosen for a 20 % lower box):
+**Accepted deviations from the Victron 10 cm clearances** (chosen for a lower box):
 
 | Unit | Where | Free space | Reasoning |
 |---|---|---|---|
-| Inverter | fan end down to the smallBMS | 65.5 mm | 250 VA unit; check the fan end on the unit and watch for thermal shutdown under load |
+| Inverter | fan end down to the base | 60 mm | 250 VA unit; check the fan end on the unit and watch for thermal shutdown under load |
 | MPPT | terminals down to the base | 70 mm | enough for cable bends; MPPT runs alone |
 | MPPT ↔ Orion XS | between them | 41 mm | the two never run at the same time |
-| Orion XS | to the rear panel | 23.4 mm | runs at about 13 A of 50 A (180 W socket limit); limited cooling only makes it derate sooner |
+| Orion XS | to the rear panel | 53.5 mm | runs at about 13 A of 50 A (180 W socket limit); limited cooling only makes it derate sooner |
 
 Measure inverter and Orion XS temperatures under real load during commissioning.
 

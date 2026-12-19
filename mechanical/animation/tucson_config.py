@@ -61,7 +61,8 @@ MCBS = ["F1", "F2", "F3", "F4", "F5"]
 # Wire numbers, sections and colours: schematic folio 2 (DC power & control) and folio 3
 # (wire schedule). The cables are built as tubes in memory (fcanim/cable.py), never saved.
 # The devices are plain blocks, so every terminal point is an ASSUMPTION on the face named:
-#   battery G1: M8 +/- and the two BMS cords on the lid, at the rear (clear of the strap)
+#   battery G1: M8 +/- and the two BMS cords on the lid at the front edge (README: terminal
+#   edge to the front), right of the strap
 #   S1: two studs on the bottom face; F1-F5: bottom terminal (top is the comb busbar W1)
 #   K1 socket: 11 21 14 24 in a row at the front of the bottom face, A2 at the back
 #   inverter A2: DC+, DC-, PE lug, Rem H on the top face (DC end up, as modelled)
@@ -95,12 +96,12 @@ CABLES = {   # wiring step -> cables
     ],
     "c_bneg": [
         _w("22", "22  G1 - -> W2 (10 mm2 black, M8 lug)", D10, BLACK,
-           [(255, 160, BAT_TOP), (255, 160, 266), (255, 179, 266), (350, 179, 266), (350, 179, 84),
+           [(255, 55, BAT_TOP), (255, 55, 266), (255, 179, 266), (350, 179, 266), (350, 179, 84),
             (350, TUNNEL[2], 84), (W2_X, TUNNEL[2], 84), (W2_X, TUNNEL[2], BAR_TOP)]),
     ],
     "c_bpos": [
         _w("1", "1  G1 + -> S1 (10 mm2 red, keep < 0.3 m)", D10, RED,
-           [(290, 160, BAT_TOP), (290, 160, 300), (300, 160, 300), (300, 160, S1_BOT)]),
+           [(290, 55, BAT_TOP), (290, 55, 264), (290, 160, 264), (290, 160, 300), (300, 160, 300), (300, 160, S1_BOT)]),
     ],
     "c_s1f1": [
         _w("2", "2  S1 -> F1 bottom (10 mm2 red)", D10, RED,
@@ -139,10 +140,10 @@ CABLES = {   # wiring step -> cables
     ],
     "c_cords": [
         _w("BMS1", "BMS1  G1 BMS cord -> A1 BMS 1 (M8 cord)", DCORD, BROWN,
-           [(240, 168, BAT_TOP), (240, 168, 275.5), (240, 183, 275.5), (372, 183, 275.5), (372, 183, 298),
+           [(240, 60, BAT_TOP), (240, 60, 275.5), (240, 183, 275.5), (372, 183, 275.5), (372, 183, 298),
             (392, 183, 298), (392, 183, BMS_TOP)]),
         _w("BMS2", "BMS2  G1 BMS cord -> A1 BMS 2 (M8 cord)", DCORD, BROWN,
-           [(246, 168, BAT_TOP), (246, 168, 280), (246, 188.5, 280), (376, 188.5, 280), (376, 188.5, 298),
+           [(246, 60, BAT_TOP), (246, 60, 280), (246, 188.5, 280), (376, 188.5, 280), (376, 188.5, 298),
             (402, 188.5, 298), (402, 188.5, BMS_TOP)]),
     ],
     "c_ctrl": [
