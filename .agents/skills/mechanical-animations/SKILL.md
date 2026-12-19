@@ -1,6 +1,6 @@
 ---
 name: mechanical-animations
-description: Render, check or extend the collision-checked mechanical animation GIFs of the TUCSON power box (wooden box assembly, equipment install, battery install, F1-F5 MCB switching, full cycle, loading into the Tucson boot) from mechanical/Tucson.FCStd into mechanical/images/animations/, and refresh mechanical/animation/collision_report.md. Use whenever the user asks for an animation, GIF or video of the box, a collision/clearance check of a motion, a new motion or view, or after a model change that moves the battery, the DIN gear or the box outline.
+description: Render, check or extend the collision-checked mechanical animation GIFs of the TUCSON power box (wooden box assembly, equipment install, wiring, battery install, F1-F5 MCB switching, full cycle, loading into the Tucson boot) from mechanical/Tucson.FCStd into mechanical/images/animations/, and refresh mechanical/animation/collision_report.md. Use whenever the user asks for an animation, GIF or video of the box, a collision/clearance check of a motion, a new motion or view, or after a model change that moves the battery, the DIN gear or the box outline.
 ---
 
 # Mechanical animations (FreeCAD → collision check → GIF)
@@ -10,7 +10,7 @@ Everything lives in [mechanical/animation/](../../../mechanical/animation/). Its
 options and the limitations. Run every command from the repository root.
 
 ```
-python3 mechanical/animation/make_animations.py                 # check + render + GIFs, all six (~8 min)
+python3 mechanical/animation/make_animations.py                 # check + render + GIFs, all seven (~17 min)
 python3 mechanical/animation/make_animations.py check           # collisions/limits only (~2.5 min)
 python3 mechanical/animation/make_animations.py --only mcb_switching --keep-frames
 python3 mechanical/animation/make_animations.py list
@@ -72,6 +72,10 @@ The exit code is 0 only if every check passed and `Tucson.FCStd` is unchanged (S
   and `initial_description`. A step can set `highlight=False`.
 - `Name[0-7,12]` in a group moves only those solids of one object (single screws of a
   screw array); the rest become a static obstacle `Anim_<name>_rest`.
+- Cables are not in the model: `CABLES` in the config (polylines from the wire schedule),
+  built by `fcanim/cable.py` through the animation's `build` hook. Their groups are
+  `fade` + `"check": True`. The divider slots are stadium-shaped (22 mm wide, r 11 ends):
+  check that every cable fits inside, and probe new routes against the box before rendering.
 - Devices are solid blocks with no mounting holes: move each device with its screws in one
   group; don't drive screws on their own. Moving several parts at once (a reset) can make
   paths cross: the checker finds it; split the move into waves.

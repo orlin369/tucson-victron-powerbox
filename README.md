@@ -69,11 +69,15 @@ Then the equipment goes onto the finished box: busbars, smallBMS NG, MPPT, Orion
 
 ![Fitting the equipment](mechanical/images/animations/equipment_install.gif)
 
+Wiring, from schematic folio 2 and the folio 3 wire schedule, seen from behind (terminal points assumed; external cables not shown):
+
+![Wiring the box](mechanical/images/animations/wiring.gif)
+
 These GIFs are rendered from [Tucson.FCStd](mechanical/Tucson.FCStd) by [mechanical/animation/](mechanical/animation/). Every frame is collision-checked; the results are in [collision_report.md](mechanical/animation/collision_report.md). The full cycle: battery in over the front batten B1, strap fitted, F1–F5 switched on in commissioning order, shutdown, battery out.
 
 ![Power box cycle](mechanical/images/animations/powerbox_cycle.gif)
 
-Close-ups: [battery installation](mechanical/images/animations/battery_install.gif) (with live clearances), [DIN rail switching](mechanical/images/animations/mcb_switching.gif). To regenerate them (all six), run `python3 mechanical/animation/make_animations.py`. It needs FreeCAD 1.1+ and Pillow; see [mechanical/animation/README.md](mechanical/animation/README.md).
+Close-ups: [battery installation](mechanical/images/animations/battery_install.gif) (with live clearances), [DIN rail switching](mechanical/images/animations/mcb_switching.gif). To regenerate them (all seven), run `python3 mechanical/animation/make_animations.py`. It needs FreeCAD 1.1+ and Pillow; see [mechanical/animation/README.md](mechanical/animation/README.md).
 
 ---
 

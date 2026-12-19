@@ -250,4 +250,5 @@ class Highlighter:
                     px.ViewObject.ShapeColor = self.color
                 else:
                     px.ViewObject.ShapeAppearance = app
-                px.ViewObject.Transparency = tr
+                if "fade" not in self.rig.groups[g]:   # a fading group's transparency is the rig's
+                    px.ViewObject.Transparency = tr

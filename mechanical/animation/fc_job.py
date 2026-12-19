@@ -96,6 +96,9 @@ def run_animation(cfg, name, mode, speed):
     camera.prepare_view(view)
     before = snapshot(doc)
     log.info('%s: document open', name)
+    built = conf["build"](doc) if conf.get("build") else []   # temporary objects (cables)
+    if built:
+        log.info('%s: built %d temporary objects', name, len(built))
     groups = resolve(conf["groups"], doc)
     obstacles = resolve(conf.get("obstacles", []), doc)
     initial = conf["initial"]
@@ -184,6 +187,10 @@ def run_animation(cfg, name, mode, speed):
 
     rig.restore()
     styler.restore()
+    for n in built:
+        if doc.getObject(n):
+            doc.removeObject(n)
+    doc.recompute()
     after = snapshot(doc)
     changed = [n for n in set(before) | set(after) if before.get(n) != after.get(n)]
     check("document restored (objects, placements, visibility, volumes)", not changed, ", ".join(changed[:8]))

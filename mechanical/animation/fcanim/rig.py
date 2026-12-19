@@ -13,6 +13,8 @@ Group kinds (project configuration, dict per group):
                                         "angle": "p_a"}}                     rotation (deg)
   fade    {"objects": [...], "fade": "p_opacity"}       opacity 0..1 (appear / disappear)
   parent  optional "parent": "<move group>": the group also follows that translation
+  check   optional, for a fade group: collision-test it where it is (cables). It has no
+          as-modelled baseline, and two check groups are not tested against each other
 Objects are names, or "Name[0-7,12]" for some of its solids (e.g. a compound of screws);
 solids of a split object that no group names stay in place (static proxy "Anim_<name>_rest").
 Parameters are absolute: 0 = as modelled.
@@ -175,7 +177,7 @@ class Rig:
     def moving(self):
         """Proxies that move (not fade-only), group name -> list."""
         return {g: lst for g, lst in self.proxies.items() if "move" in self.groups[g]
-                or "rotate" in self.groups[g] or self.groups[g].get("parent")}
+                or "rotate" in self.groups[g] or self.groups[g].get("parent") or self.groups[g].get("check")}
 
     def group_placement(self, gname):
         lst = self.proxies[gname]

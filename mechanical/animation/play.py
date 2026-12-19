@@ -43,6 +43,7 @@ def play(name, speed=1.0, loops=1, fps=None, config=None):
     App.setActiveDocument(doc.Name)
     Gui.ActiveDocument = Gui.getDocument(doc.Name)
     initial = conf["initial"]
+    built = conf["build"](doc) if conf.get("build") else []   # temporary objects (cables)
     groups = conf["groups"](doc) if callable(conf["groups"]) else conf["groups"]
     rig = Rig(doc, groups, {p: {**cfg.PARAMS[p], "initial": initial[p]} for p in initial}).build()
     styler = camera.Styler(doc)
@@ -68,6 +69,10 @@ def play(name, speed=1.0, loops=1, fps=None, config=None):
     def done():
         rig.restore()
         styler.restore()
+        for n in built:
+            if doc.getObject(n):
+                doc.removeObject(n)
+        doc.recompute()
         App.Console.PrintMessage(f"fcanim: {name} finished; model restored (nothing saved)\n")
 
     App.Console.PrintMessage(f"fcanim: playing {name}, {tl.count()} frames at {fps or cfg.FPS} fps\n")

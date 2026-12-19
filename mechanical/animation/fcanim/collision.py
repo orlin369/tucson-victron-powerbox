@@ -70,13 +70,18 @@ class CollisionChecker:
         self.seconds = 0.0
 
     # ---------------------------------------------------------------- pairs
-    def _pairs(self):
+    def _pairs(self, baseline=False):
+        """Pairs to test. Check groups (static cables) have no baseline and are not tested
+        against each other: cables bundle and cross, they are flexible."""
+        chk = {g for g, d in self.rig.groups.items() if d.get("check")}
         mv = [(self.doc.getObject(p), g, o) for p, (g, o) in self.moving.items()]
         for i, (pa, ga, oa) in enumerate(mv):
+            if baseline and ga in chk:
+                continue
             for fo in self.fixed:
                 yield pa, oa, fo, fo
             for pb, gb, ob in mv[i + 1:]:
-                if gb != ga:
+                if gb != ga and not (ga in chk and gb in chk) and not (baseline and gb in chk):
                     yield pa, oa, pb, ob
 
     def _lab(self, live, model):
@@ -107,7 +112,7 @@ class CollisionChecker:
 
     def capture_baseline(self):
         """Call with the rig at the as-modelled state (all parameters 0)."""
-        for pa, oa, pb, ob in self._pairs():
+        for pa, oa, pb, ob in self._pairs(baseline=True):
             v = self._overlap(pa.Shape, pb.Shape)
             if v is not None and v > self.volume_tol:
                 self.baseline[(pa.Name, pb.Name)] = v
