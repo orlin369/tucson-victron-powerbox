@@ -145,6 +145,81 @@ def make_gif(frames_dir, out, width=800, frame_ms=80, captions=True, title=None,
             "seconds": sum(durations) / 1000.0, "crop": box}
 
 
+def make_sequence(chapters, out, width=800, frame_ms=80, max_height=900, blend=6, colors=256,
+                  sample_every=8, background=(255, 255, 255), pad=14):
+    """Several rendered animations as chapters of one looping GIF.
+
+    chapters: [{"dir": frames dir, "title": caption title, "skip": description prefixes to
+    leave out (e.g. a chapter's own way back to its start)}]. Each chapter keeps its own
+    crop box and is fitted, centred, onto one canvas (width x up to max_height); `blend`
+    frames cross-fade from one chapter into the next and from the last back to the first.
+    One palette for the whole GIF."""
+    parts = []
+    for c in chapters:
+        d = Path(c["dir"])
+        meta = json.loads((d / "meta.json").read_text())
+        fmeta = {f["file"]: f for f in meta["frames"]}
+        paths = [p for p in discover(d)
+                 if not any(fmeta.get(p.name, {}).get("description", "").startswith(s) for s in c.get("skip", ()))]
+        box = content_box(paths, background, pad)
+        parts.append((c, paths, fmeta, box))
+    # one image area for all chapters: as tall as the tallest needs at this width, capped
+    need = [round((b[3] - b[1]) * width / (b[2] - b[0])) for _, _, _, b in parts]
+    area_h = min(max(need), max_height)
+    scale = width / 800
+
+    def prep(p, box, fm, title):
+        im = Image.open(p).convert("RGB").crop(box)
+        k = min(width / im.width, area_h / im.height)
+        im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        canvas = Image.new("RGB", (width, area_h), background)
+        canvas.paste(im, ((width - im.width) // 2, (area_h - im.height) // 2))
+        return draw_caption(canvas, caption_lines(fm, title), scale)
+
+    chunks = []
+    for n, (c, paths, fmeta, box) in enumerate(parts):
+        title = f"{n + 1}/{len(parts)}  {c['title']}"
+        frames = []
+        for p in paths:
+            fm = fmeta.get(p.name, {"description": ""})
+            frames.append((prep(p, box, fm, title), frame_ms * (1 + int(fm.get("hold", 0))), fm.get("key")))
+        chunks.append(frames)
+    # caption bands differ (a chapter may have a measurement line): pad all to one height
+    full_h = max(im.height for frames in chunks for im, _, _ in frames)
+    for frames in chunks:
+        for i, (im, ms, key) in enumerate(frames):
+            if im.height < full_h:
+                padded = Image.new("RGB", (width, full_h), background)
+                padded.paste(im, (0, 0))
+                frames[i] = (padded, ms, key)
+    images, durations, keys = [], [], set()
+    for n, frames in enumerate(chunks):
+        for im, ms, key in frames:
+            if key:
+                keys.add(len(images))
+            images.append(im)
+            durations.append(ms)
+        a, b = frames[-1][0], chunks[(n + 1) % len(chunks)][0][0]
+        for i in range(1, blend + 1):
+            images.append(Image.blend(a, b, i / (blend + 1)))
+            durations.append(frame_ms)
+    pick = sorted(set(range(0, len(images), sample_every)) | {0, len(images) - 1} | keys)
+    tile_w = max(1, min(len(pick), 8))
+    rows = (len(pick) + tile_w - 1) // tile_w
+    thumbs = [images[i].resize((images[i].width // 2, images[i].height // 2), Image.LANCZOS) for i in pick]
+    tw, th = thumbs[0].size
+    sheet = Image.new("RGB", (tw * tile_w, th * rows), background)
+    for n, t in enumerate(thumbs):
+        sheet.paste(t, ((n % tile_w) * tw, (n // tile_w) * th))
+    pal = sheet.quantize(colors=colors, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE)
+    q = [im.quantize(palette=pal, dither=Image.Dither.NONE) for im in images]
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    q[0].save(out, save_all=True, append_images=q[1:], duration=durations, loop=0, optimize=True, disposal=1)
+    return {"file": str(out), "frames": len(q), "size": q[0].size, "bytes": out.stat().st_size,
+            "seconds": sum(durations) / 1000.0}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("frames_dir")

@@ -483,6 +483,18 @@ WIRE_COLOURS = {}
 for _c in ALL_CABLES:
     WIRE_COLOURS.setdefault(_c["colour"], []).append(f"Cable_{_c['id']}")
 
+# One GIF from several animations (built when all its chapters are rendered in a run).
+# Each chapter leaves out its own way back to the start; the chapters cross-fade.
+SEQUENCES = {
+    "build_all": {
+        "chapters": ["box_assembly", "equipment_install", "wiring"],
+        "titles": ["Wooden box: 20 mm MDF, glue + Confirmat 7x50",
+                   "Equipment: Victron devices, DIN gear, battery",
+                   "Wiring: folio 2 + wire schedule (terminals assumed)"],
+        "skip": ["Back to"],
+    },
+}
+
 ANIMATIONS = {
     "box_assembly": {
         "title": "Building the wooden box: 20 mm MDF, glue + Confirmat 7x50 (MDF see-through)",

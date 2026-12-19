@@ -149,6 +149,16 @@ def make_gifs(cfg, work, names, args):
                      title=meta.get("title"), crossfade=args.crossfade, meta=meta)
         print(f"gif: {r['file']}  {r['size'][0]}x{r['size'][1]}  {r['frames']} frames  "
               f"{r['seconds']:.1f} s  {r['bytes'] / 1e6:.2f} MB")
+    # sequences: chapters of animations rendered in this run, one GIF
+    from fcanim.gif import make_sequence
+    for s, conf in getattr(cfg, "SEQUENCES", {}).items():
+        if not set(conf["chapters"]) <= set(names):
+            continue
+        chapters = [{"dir": Path(work) / n, "title": conf["titles"][i], "skip": conf.get("skip", ())}
+                    for i, n in enumerate(conf["chapters"])]
+        r = make_sequence(chapters, cfg.OUTPUT_DIR / f"{s}.gif", width=args.width, frame_ms=frame_ms)
+        print(f"gif: {r['file']}  {r['size'][0]}x{r['size'][1]}  {r['frames']} frames  "
+              f"{r['seconds']:.1f} s  {r['bytes'] / 1e6:.2f} MB  (sequence: {', '.join(conf['chapters'])})")
 
 
 def main():

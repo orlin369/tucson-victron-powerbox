@@ -61,6 +61,8 @@ Loading the box through the tailgate (collision-checked against the approximate 
 
 ## Mechanical Animations
 
+The whole build in one GIF, about a minute: [build_all.gif](mechanical/images/animations/build_all.gif). The three parts, one by one:
+
 How to build the wooden box: 20 mm MDF, glue and Confirmat 7x50 screws, in build order. The part being fitted is shown in orange.
 
 ![Building the wooden box](mechanical/images/animations/box_assembly.gif)

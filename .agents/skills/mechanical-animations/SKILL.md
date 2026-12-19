@@ -72,6 +72,8 @@ The exit code is 0 only if every check passed and `Tucson.FCStd` is unchanged (S
   and `initial_description`. A step can set `highlight=False`.
 - `Name[0-7,12]` in a group moves only those solids of one object (single screws of a
   screw array); the rest become a static obstacle `Anim_<name>_rest`.
+- `SEQUENCES` joins animations into one GIF (`build_all` = box, equipment, wiring). It is
+  built only when all its chapters are rendered in the same run.
 - Cables are not in the model: `CABLES` in the config (polylines from the wire schedule),
   built by `fcanim/cable.py` through the animation's `build` hook. Their groups are
   `fade` + `"check": True`. The divider slots are stadium-shaped (22 mm wide, r 11 ends):
