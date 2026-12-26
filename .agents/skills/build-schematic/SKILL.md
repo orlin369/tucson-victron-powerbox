@@ -35,9 +35,6 @@ names, so keep them.
   committed PNGs byte for byte. The PDF is reproducible only if this QElectroTech honours
   `SOURCE_DATE_EPOCH`, and the script says when it doesn't. A PDF that differs only by
   its date is not a change worth committing.
-- **Battery expansion:** `schematic/battery_expansion.pdf` and its PNGs are a separate
-  drawing. Its generator is not in the repo, and the script doesn't touch those files.
-  Ask before folding them into `build.py`.
 
 ## Verify before handing over
 
